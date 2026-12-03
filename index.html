@@ -2022,8 +2022,8 @@
         <form id="loginForm" novalidate>
           <div class="lp-field" id="fUser">
             <div class="lp-input">
-              <input type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" id="username" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="userErr" required>
-              <label for="username">Registered Mobile Number</label>
+              <input type="text" maxlength="120" id="username" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="userErr" required>
+              <label for="username">Registered Email ya Mobile Number</label>
             </div>
             <p class="lp-err" id="userErr"></p>
           </div>
@@ -2051,7 +2051,7 @@
         <div class="lp-field">
           <div class="lp-input">
             <input type="email" id="lpResetEmail" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false">
-            <label for="lpResetEmail">Registered Mobile Number</label>
+            <label for="lpResetEmail">Registered Email ya Mobile Number</label>
           </div>
         </div>
         <button type="button" class="lp-btn" id="lpSendReset" style="margin-top:14px">Send Reset Link</button>
@@ -2401,12 +2401,12 @@
     SITE_URL: 'https://karanpatilpatil37.github.io/Fitness-Point/',
     tables: { inquiries: 'inquiries', members: 'members', payments: 'payments', attendance: 'attendance' },
     inquiryColumns: { name: 'full_name', phone: 'mobile', plan: 'interested_plan', message: 'message', status: 'status' },
-    memberColumns: { authUserId: 'auth_user_id', name: 'full_name', mobile: 'mobile', email: 'email', memberCode: 'member_code',
-                     joinDate: 'joining_date', plan: 'plan_name', price: 'plan_price', startDate: 'membership_start',
-                     endDate: 'membership_end', status: 'status', photo: 'photo_url' },
+    memberColumns: { authUserId: 'auth_user_id', name: 'name', mobile: 'phone', email: 'email', memberCode: 'id',
+                     joinDate: 'join_date', plan: 'plan', paid: 'paid_total', balance: 'balance',
+                     startDate: 'plan_start_date', endDate: 'plan_end_date', status: 'status', photo: 'photo_url' },
     relatedColumn: 'member_id',
-    paymentColumns: { date: 'payment_date', amount: 'amount', method: 'payment_method', receipt: 'receipt_no' },
-    attendanceColumns: { date: 'attendance_date', present: 'is_present' }
+    paymentColumns: { date: 'pay_date', amount: 'amount', method: 'method', receipt: 'receipt_no' },
+    attendanceColumns: { date: 'att_date', present: 'status' }
   };
 
   const $ = s => document.querySelector(s);
@@ -2510,7 +2510,7 @@
     const end = v(c.endDate) ? new Date(v(c.endDate)) : null;
     const remaining = end && !isNaN(end) ? Math.ceil((end - Date.now()) / 86400000) : null;
     const membership = card('Membership Details',
-      kv('Plan', esc(v(c.plan) || '—')) + kv('Plan Price', money(v(c.price))) + kv('Start Date', fmtDate(v(c.startDate))) +
+      kv('Plan', esc(v(c.plan) || '—')) + kv('Paid', money(v(c.paid))) + kv('Balance', money(v(c.balance))) + kv('Start Date', fmtDate(v(c.startDate))) +
       kv('Expiry Date', fmtDate(v(c.endDate))) +
       kv('Remaining Days', remaining == null ? '—' : (remaining < 0 ? 'Expired' : remaining + ' days')) +
       kv('Status', remaining == null ? '—' : (remaining < 0 ? 'Expired' : 'Active')));
@@ -2520,7 +2520,7 @@
     if (att.error) attCard = card('Attendance', empty('Attendance abhi load nahi ho paayi.'));
     else if (!att.rows.length) attCard = card('Attendance', empty('No records available.'));
     else {
-      const total = att.rows.length, present = att.rows.filter(r => r[ac.present] === true).length;
+      const total = att.rows.length, present = att.rows.filter(r => String(r[ac.present] || '').toLowerCase() === 'present').length;
       attCard = card('Attendance', kv('Total Days', total) + kv('Present', present) + kv('Absent', total - present) +
         kv('Attendance %', Math.round(present / total * 100) + '%'));
     }
@@ -2571,15 +2571,26 @@
   $('#loginForm').addEventListener('submit', async e => {
     e.preventDefault();
     if (lockedNow()) return;
-    const mobile = $('#username').value.replace(/\D/g, '').slice(-10), password = $('#password').value;
-    if (mobile.length !== 10 || !password) { setStatus('10 digit mobile number aur password dono enter karein.', 'err'); feedback(false, 'empty'); return; }
+    const raw = $('#username').value.trim(), password = $('#password').value;
+    if (!raw || !password) { setStatus('Email ya mobile number aur password dono enter karein.', 'err'); feedback(false, 'empty'); return; }
     if (!sb) { setStatus(SETUP_MSG, 'err'); feedback(false); return; }
     setStatus(''); setBusy(true);
     try {
-      const { data, error } = await sb.auth.signInWithPassword({ phone: '+91' + mobile, password });
+      let email = null;
+      if (raw.includes('@')) {
+        email = raw;
+      } else {
+        const digits = raw.replace(/\D/g, '');
+        if (digits.length < 10) { setStatus('Valid email ya 10 digit mobile number enter karein.', 'err'); feedback(false, 'empty'); return; }
+        const { data: found, error: lookupErr } = await sb.rpc('ff_login_email_for_phone', { p_phone: digits.slice(-10) });
+        if (lookupErr) throw lookupErr;
+        email = found || null;
+      }
+      if (!email) { setStatus(BAD_LOGIN, 'err'); feedback(false); return; }
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) { setStatus(BAD_LOGIN, 'err'); feedback(false); return; }
       feedback(true);
-      rememberEmail(mobile);
+      rememberEmail(raw);
       $('#password').value = '';
       await openMemberDashboard(data.user);
     } catch (_) {
@@ -2589,6 +2600,254 @@
     }
   });
 
+  /* ---------- Forgot password view ---------- */
+        function showView(name) {
+            $('lpLoginView').hidden = name !== 'login';
+            $('lpResetView').hidden = name !== 'reset';
+            $('lpNewPassView').hidden = name !== 'newpass';
+            requestAnimationFrame(() => { positionLight(); if (on) setDust(true); });
+        }
+        $('lpForgot').addEventListener('click', () => { showView('reset'); tone({ freq: 520, type: 'triangle', dur: 0.08, vol: 0.06 }); });
+        $('lpBack').addEventListener('click', () => showView('login'));
+        window.lampShowView = showView;
+
+        /* ---------- login() se feedback ---------- */
+        let fails = 0, lockUntil = 0, lockTimer = null;
+        window.lampLoginLocked = () => Date.now() < lockUntil;
+        function startLock(sec) {
+            lockUntil = Date.now() + sec * 1000;
+            const btn = $('loginBtn'), st = $('loginStatus');
+            btn.disabled = true;
+            clearInterval(lockTimer);
+            const tick = () => {
+                const left = Math.ceil((lockUntil - Date.now()) / 1000);
+                if (left <= 0) {
+                    clearInterval(lockTimer); btn.disabled = false; fails = 0;
+                    st.textContent = 'Ab dobara try kar sakte hain.'; st.className = 'lp-status';
+                } else { st.textContent = 'Bahut zyada galat attempts. ' + left + 's baad try karein.'; st.className = 'lp-status err'; }
+            };
+            tick(); lockTimer = setInterval(tick, 1000);
+        }
+        window.lampLoginFeedback = function (ok, why) {
+            if (ok) { fails = 0; tone({ freq: 660, dur: 0.1, vol: 0.08 }); tone({ freq: 990, start: 0.1, dur: 0.18, vol: 0.08 }); return; }
+            tone({ freq: 220, end: 160, type: 'sawtooth', dur: 0.2, vol: 0.06 });
+            if (why !== 'empty' && ++fails >= 5) startLock(30);
+            if (why === 'empty') {
+                mark('fUser', user, 'userErr', needUser());
+                mark('fPass', pass, 'passErr', needPass());
+                (user.value.trim() ? pass : user).focus({ preventScroll: true });
+            }
+        };
+
+        /* ---------- Login page chhupe (login / logout) to lamp reset ---------- */
+        function resetLamp() {
+            on = false;
+            page.classList.remove('lamp-on'); lamp.classList.remove('swing'); rig.classList.remove('flicker');
+            lampBtn.setAttribute('aria-pressed', 'false'); lampBtn.setAttribute('aria-label', 'Lamp ON karein');
+            stopHum(); setDust(false);
+            const remChk = $('rememberMe');
+            if (!remChk || !remChk.checked) pass.value = '';
+            pass.type = 'password'; eye.innerHTML = eyeOpen;
+            ['fUser', 'fPass'].forEach((id) => $(id).classList.remove('invalid', 'valid'));
+            $('userErr').textContent = ''; $('passErr').textContent = ''; $('lpCaps').hidden = true;
+            const st = $('loginStatus'); if (st) { st.textContent = ''; st.className = 'lp-status'; }
+            showView('login');
+        }
+        let wasHidden = isHidden();
+        new MutationObserver(() => {
+            const h = isHidden();
+            if (h === wasHidden) return;
+            wasHidden = h;
+            if (h) resetLamp();
+            else {
+                fit();
+                if (typeof restoreRememberedLogin === 'function') restoreRememberedLogin();
+            }
+        }).observe(page, { attributes: true, attributeFilter: ['class'] });
+
+        fit();
+        window.addEventListener('load', fit);
+    })();
+</script>
+
+<script>
+(() => {
+  'use strict';
+  /* ===== CONFIG: paste ONLY your EXISTING Supabase project URL and anon/public key.
+     Never paste the service_role key. Table and column names must match your real schema. ===== */
+  const FF_CONFIG = {
+    SUPABASE_URL: 'https://ckaqerbugcngpqcoagsv.supabase.co',
+    SUPABASE_ANON_KEY: 'sb_publishable_DcPyxS36arl0kpugUNeCYQ_CuacgrTi',
+    SITE_URL: 'https://karanpatilpatil37.github.io/Fitness-Point/',
+    tables: { inquiries: 'inquiries', members: 'members', payments: 'payments', attendance: 'attendance' },
+    inquiryColumns: { name: 'full_name', phone: 'mobile', plan: 'interested_plan', message: 'message', status: 'status' },
+    memberColumns: { authUserId: 'auth_user_id', name: 'name', mobile: 'phone', email: 'email', memberCode: 'id',
+                     joinDate: 'join_date', plan: 'plan', paid: 'paid_total', balance: 'balance',
+                     startDate: 'plan_start_date', endDate: 'plan_end_date', status: 'status', photo: 'photo_url' },
+    relatedColumn: 'member_id',
+    paymentColumns: { date: 'pay_date', amount: 'amount', method: 'method', receipt: 'receipt_no' },
+    attendanceColumns: { date: 'att_date', present: 'status' }
+  };
+
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const SETUP_MSG = 'Online login abhi configure nahi hai. Please reception se contact karein.';
+  const NOT_ACTIVE = 'Your membership account is not activated yet. Please contact Force Fitness Point reception.';
+  const BAD_LOGIN = 'Email ya password galat hai.';
+  const NET_MSG = 'Network issue. Internet check karke dobara try karein.';
+  const EMAIL_KEY = 'ff_last_email';
+  const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+  const configured = !/^PASTE_/.test(FF_CONFIG.SUPABASE_URL) && !/^PASTE_/.test(FF_CONFIG.SUPABASE_ANON_KEY) && !!window.supabase;
+  const sb = configured ? window.supabase.createClient(FF_CONFIG.SUPABASE_URL, FF_CONFIG.SUPABASE_ANON_KEY,
+    { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
+  window.ffSupabase = sb;
+
+  /* ---------- Enquiry save: insert only (public visitors cannot read/update/delete) ---------- */
+  window.ffSaveInquiry = async ({ name, phone, plan, message }) => {
+    if (!sb) return { ok: false, message: SETUP_MSG };
+    const c = FF_CONFIG.inquiryColumns;
+    const row = { [c.name]: name, [c.phone]: phone, [c.plan]: plan || null, [c.message]: message, [c.status]: 'New' };
+    try {
+      const { error } = await sb.from(FF_CONFIG.tables.inquiries).insert(row);
+      if (error) { console.warn('Inquiry save failed:', error.message); return { ok: false, message: 'Enquiry save nahi ho paayi. Please thodi der baad try karein ya WhatsApp use karein.' }; }
+      return { ok: true };
+    } catch (_) { return { ok: false, message: 'Network issue. Enquiry save nahi ho paayi, WhatsApp use karein.' }; }
+  };
+
+  /* ---------- Lamp page helpers ---------- */
+  const page = $('#loginPage'), dash = $('#ffDashOverlay'), status = $('#loginStatus');
+  const setStatus = (t, type) => { status.textContent = t || ''; status.className = 'lp-status' + (type ? ' ' + type : ''); };
+  const lockedNow = () => !!(window.lampLoginLocked && window.lampLoginLocked());
+  const feedback = (ok, why) => { if (window.lampLoginFeedback) window.lampLoginFeedback(ok, why); };
+  const setBusy = on => { const b = $('#loginBtn'); b.disabled = on || lockedNow(); $('#btnText').textContent = on ? 'Signing in…' : 'Sign In'; };
+  const closeMobileMenu = () => { const m = $('#mobileMenu'), h = $('#hamburger'); if (m) m.classList.remove('open'); if (h) h.setAttribute('aria-expanded', 'false'); };
+
+  // Logo: reuse the brand image already embedded in this page
+  const brand = $('#brandLogo'), logoImg = $('#loginLogoImg');
+  if (brand && logoImg) logoImg.src = brand.src;
+
+  // Remember me: only the email is stored, never the password
+  window.restoreRememberedLogin = function () {
+    try { const le = localStorage.getItem(EMAIL_KEY); if (le && !$('#username').value) { $('#username').value = le; $('#rememberMe').checked = true; } } catch (_) {}
+  };
+  function rememberEmail(email) { try { if ($('#rememberMe').checked) localStorage.setItem(EMAIL_KEY, email); else localStorage.removeItem(EMAIL_KEY); } catch (_) {} }
+
+  function openLoginPage(msg) {
+    page.classList.remove('d-none');
+    if (window.lampShowView) window.lampShowView('login');
+    if (!sb) msg = SETUP_MSG;
+    if (msg) {
+      if (!page.classList.contains('lamp-on')) $('#lampBtn').click();
+      setStatus(msg, 'err');
+    }
+  }
+  function closeLoginPage() { page.classList.add('d-none'); }
+  $('#lpClose').addEventListener('click', closeLoginPage);
+
+  function updateMemberButtons(loggedIn) {
+    ['memberLoginBtn', 'memberLoginBtnMobile'].forEach(id => {
+      const b = document.getElementById(id); if (b) b.textContent = loggedIn ? 'My Dashboard' : 'Member Login';
+    });
+  }
+
+  /* ---------- Member verification: the Supabase user must map to an ACTIVE member row ---------- */
+  async function fetchMember(userId) {
+    const { data, error } = await sb.from(FF_CONFIG.tables.members).select('*')
+      .eq(FF_CONFIG.memberColumns.authUserId, userId).maybeSingle();
+    if (error) throw error;
+    return data;
+  }
+  const isActive = m => !!m && String(m[FF_CONFIG.memberColumns.status] || '').toLowerCase() === 'active';
+
+  async function loadRows(table, memberId, limit) {
+    try {
+      const { data, error } = await sb.from(table).select('*').eq(FF_CONFIG.relatedColumn, memberId).limit(limit);
+      if (error) throw error;
+      return { rows: data || [], error: null };
+    } catch (err) { console.warn('Load failed for', table, err.message); return { rows: [], error: err }; }
+  }
+
+  async function renderDashboard(member) {
+    const c = FF_CONFIG.memberColumns, pc = FF_CONFIG.paymentColumns, ac = FF_CONFIG.attendanceColumns;
+    const v = k => member[k] ?? null;
+    const fmtDate = x => { if (!x) return '—'; const d = new Date(x); return isNaN(d) ? esc(x) : d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }); };
+    const money = x => (x == null || x === '') ? '—' : '₹' + esc(x);
+    const kv = (label, value) => `<div class="ff-kv"><span>${esc(label)}</span><span>${value}</span></div>`;
+    const card = (title, inner) => `<div class="ff-card-sm"><h4>${esc(title)}</h4>${inner}</div>`;
+    const empty = txt => `<p class="ff-empty">${esc(txt)}</p>`;
+
+    $('#ffDashName').textContent = v(c.name) || 'Member';
+
+    const photoUrl = v(c.photo);
+    const avatar = (photoUrl && /^https:\/\//.test(photoUrl))
+      ? `<img class="ff-avatar" src="${esc(photoUrl)}" alt="Profile photo">`
+      : `<div class="ff-avatar" aria-hidden="true">👤</div>`;
+    const profile = card('Member Profile', avatar +
+      kv('Name', esc(v(c.name) || '—')) + kv('Mobile', esc(v(c.mobile) || '—')) + kv('Email', esc(v(c.email) || '—')) +
+      kv('Member ID', esc(v(c.memberCode) || '—')) + kv('Joining Date', fmtDate(v(c.joinDate))) + kv('Status', esc(v(c.status) || '—')));
+
+    const end = v(c.endDate) ? new Date(v(c.endDate)) : null;
+    const remaining = end && !isNaN(end) ? Math.ceil((end - Date.now()) / 86400000) : null;
+    const membership = card('Membership Details',
+      kv('Plan', esc(v(c.plan) || '—')) + kv('Paid', money(v(c.paid))) + kv('Balance', money(v(c.balance))) + kv('Start Date', fmtDate(v(c.startDate))) +
+      kv('Expiry Date', fmtDate(v(c.endDate))) +
+      kv('Remaining Days', remaining == null ? '—' : (remaining < 0 ? 'Expired' : remaining + ' days')) +
+      kv('Status', remaining == null ? '—' : (remaining < 0 ? 'Expired' : 'Active')));
+
+    const att = await loadRows(FF_CONFIG.tables.attendance, member.id, 500);
+    let attCard;
+    if (att.error) attCard = card('Attendance', empty('Attendance abhi load nahi ho paayi.'));
+    else if (!att.rows.length) attCard = card('Attendance', empty('No records available.'));
+    else {
+      const total = att.rows.length, present = att.rows.filter(r => String(r[ac.present] || '').toLowerCase() === 'present').length;
+      attCard = card('Attendance', kv('Total Days', total) + kv('Present', present) + kv('Absent', total - present) +
+        kv('Attendance %', Math.round(present / total * 100) + '%'));
+    }
+
+    const pay = await loadRows(FF_CONFIG.tables.payments, member.id, 50);
+    let payCard;
+    if (pay.error) payCard = card('Payments', empty('Payment records abhi load nahi ho paaye.'));
+    else if (!pay.rows.length) payCard = card('Payments', empty('No records available.'));
+    else {
+      const paid = pay.rows.reduce((sum, r) => sum + (Number(r[pc.amount]) || 0), 0);
+      const rowsHtml = pay.rows.map(r => `<tr><td>${fmtDate(r[pc.date])}</td><td>${money(r[pc.amount])}</td><td>${esc(r[pc.method] || '—')}</td><td>${esc(r[pc.receipt] || '—')}</td></tr>`).join('');
+      payCard = card('Payments', kv('Total Paid', '₹' + esc(paid)) +
+        `<div style="overflow-x:auto;margin-top:8px"><table class="ff-table"><thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Receipt</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`);
+    }
+
+    $('#ffDashBody').innerHTML = profile + membership + attCard + payCard;
+  }
+
+  async function openMemberDashboard(user) {
+    const member = await fetchMember(user.id);
+    if (!isActive(member)) {
+      await sb.auth.signOut();
+      openLoginPage(NOT_ACTIVE);
+      return false;
+    }
+    closeLoginPage();
+    window.ffPushLogin && window.ffPushLogin(member.id);
+    $('#ffDashBody').innerHTML = '<p class="ff-empty">Loading your details…</p>';
+    dash.classList.add('open');
+    updateMemberButtons(true);
+    await renderDashboard(member);
+    return true;
+  }
+
+  async function onMemberButton() {
+    closeMobileMenu();
+    if (!sb) { openLoginPage(SETUP_MSG); return; }
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) await openMemberDashboard(session.user);
+      else openLoginPage();
+    } catch (_) { openLoginPage(NET_MSG); }
+  }
+  $('#memberLoginBtn').addEventListener('click', onMemberButton);
+  $('#memberLoginBtnMobile').addEventListener('click', onMemberButton);
+
+  /* ---------- Login (lamp feedback hooks: lockout after 5 wrong tries, empty-field shake) ---------- */
   /* ---------- Forgot password: same message whether or not the email is registered ---------- */
   $('#lpForgot').addEventListener('click', () => { if (window.lampShowView) window.lampShowView('reset'); });
   $('#lpSendReset').addEventListener('click', async () => {
