@@ -1081,6 +1081,18 @@
 .ff-table td,.ff-table th{padding:6px 4px;border-bottom:1px solid var(--border);text-align:left}
 .ff-empty{color:var(--muted);font-size:.86rem;padding:6px 0}
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: "0d504a1d-161a-4516-bae6-55776adbf323",
+      serviceWorkerPath: "/Fitness-Point/OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "/Fitness-Point/" },
+      allowLocalhostAsSecureOrigin: false
+    });
+  });
+</script>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -2535,6 +2547,7 @@
       return false;
     }
     closeLoginPage();
+    window.ffPushLogin && window.ffPushLogin(member.id);
     $('#ffDashBody').innerHTML = '<p class="ff-empty">Loading your details…</p>';
     dash.classList.add('open');
     updateMemberButtons(true);
@@ -2604,6 +2617,7 @@
   /* ---------- Logout / dashboard close ---------- */
   $('#ffLogout').addEventListener('click', async () => {
     try { if (sb) await sb.auth.signOut(); } catch (_) {}
+    window.ffPushLogout && window.ffPushLogout();
     dash.classList.remove('open');
     $('#ffDashBody').innerHTML = '';
     updateMemberButtons(false);
@@ -2615,6 +2629,16 @@
     if (!page.classList.contains('d-none')) closeLoginPage();
     dash.classList.remove('open');
   });
+
+  /* ---------- Web Push identity: external ID = members.id ---------- */
+  window.ffPushLogin = function (memberId) {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(function (OneSignal) { return OneSignal.login(String(memberId)); });
+  };
+  window.ffPushLogout = function () {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(function (OneSignal) { return OneSignal.logout(); });
+  };
 
   /* ---------- Startup ---------- */
   window.restoreRememberedLogin();
