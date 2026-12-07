@@ -12,6 +12,7 @@
 <meta name="description" content="Force Fitness Unisex Gym, Shivgiri Chowk, Koradi Road, Om Nagar, Shambhu Nagar, Nagpur. Strength training, cardio fitness and personal guidance." />
 <meta name="robots" content="index, follow" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta property="og:title" content="Force Fitness Unisex Gym" />
 <meta property="og:description" content="Train Strong. Live Better. Join Force Fitness Unisex Gym." />
@@ -1177,8 +1178,8 @@
   OneSignalDeferred.push(async function (OneSignal) {
     await OneSignal.init({
       appId: "0d504a1d-161a-4516-bae6-55776adbf323",
-      serviceWorkerPath: "/Fitness-Point/OneSignalSDKWorker.js",
-      serviceWorkerParam: { scope: "/Fitness-Point/" },
+      serviceWorkerPath: "/OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "/" },
       allowLocalhostAsSecureOrigin: false
     });
   });
@@ -2925,7 +2926,7 @@
   /* ===== CONFIG: paste ONLY your EXISTING Supabase project URL and anon/public key.
      Never paste the service_role key. Table and column names must match your real schema. ===== */
   const FF_CONFIG = {
-    SUPABASE_URL: 'https://forcefitgym.netlify.app/',
+    SUPABASE_URL: 'https://ckaqerbugcngpqcoagsv.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_DcPyxS36arl0kpugUNeCYQ_CuacgrTi',
     SITE_URL: 'https://karanpatilpatil37.github.io/Fitness-Point/',
     tables: { inquiries: 'inquiries', members: 'members', payments: 'payments', attendance: 'attendance' },
