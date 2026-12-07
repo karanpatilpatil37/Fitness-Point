@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Theme initializes in-memory from Supabase web_settings.default_theme -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0a0a0a" />
@@ -29,8 +33,81 @@
     --muted:#a3a3a3;
     --radius:16px;
     --maxw:1180px;
+    --tint:255,255,255;
     --shadow:0 10px 30px rgba(0,0,0,.5);
+  --sk-04240f:#04240f;--sk-080808:#080808;--sk-08090c:#08090c;--sk-090909:#090909;--sk-0d0f14:#0d0f14;--sk-101218:#101218;--sk-111827:#111827;--sk-12141a:#12141a;--sk-12151c:#12151c;--sk-13151b:#13151b;--sk-14161c:#14161c;--sk-171a21:#171a21;--sk-1a1d24:#1a1d24;--sk-1b1e26:#1b1e26;--sk-20242d:#20242d;--sk-242424:#242424;--sk-c90d20:#c90d20;
   }
+  /* ===== Day mode (html[data-theme="light"]) ===== */
+  html[data-theme="light"]{--sk-04240f:#04240f;--sk-080808:#f5f6f8;--sk-08090c:#f5f6f8;--sk-090909:#f5f6f8;--sk-0d0f14:#ffffff;--sk-101218:#ffffff;--sk-111827:#f1f2f5;--sk-12141a:#f1f2f5;--sk-12151c:#f1f2f5;--sk-13151b:#f1f2f5;--sk-14161c:#f1f2f5;--sk-171a21:#f1f2f5;--sk-1a1d24:#e9ebf0;--sk-1b1e26:#e9ebf0;--sk-20242d:#e9ebf0;--sk-242424:#e9ebf0;--sk-c90d20:#c90d20;
+    --bg:#f5f6f8; --bg-soft:#ffffff; --card:#ffffff; --border:#e2e4e9;
+    --text:#111827; --muted:#4b5563; --tint:0,0,0;
+    --shadow:0 10px 30px rgba(15,23,42,.12);
+    color-scheme:light;
+  }
+
+  html[data-theme="light"]{--red-soft:#c81e2b;}
+  html[data-theme="light"] .demo-note{color:#b91c1c;background:rgba(225,29,42,.08);}
+  html[data-theme="light"] .pill{color:#b91c1c;}
+  html[data-theme="light"] section:not(#home) .btn:not(.btn-primary){color:var(--text);background:rgba(15,23,42,.04);border-color:var(--border);}
+  html[data-theme="light"] section:not(#home) #openStatus2,html[data-theme="light"] section:not(#home) #openStatus{color:#b91c1c;}
+  html[data-theme="light"] #home{background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%);--text:#111827;--muted:#4b5563;color:#111827;}
+  html[data-theme="light"] #home::before,html[data-theme="light"] #home::after{background:none !important;}
+  html[data-theme="light"] #home p,html[data-theme="light"] #home #heroIntro,html[data-theme="light"] #home .hero-sub{color:#374151 !important;}
+  html[data-theme="light"] #home #openStatus,html[data-theme="light"] #home #openStatus2,html[data-theme="light"] #home .status-pill{color:#b91c1c !important;}
+  html[data-theme="light"] #home .btn-ghost{color:#111827;background:#ffffff;border-color:var(--border);}
+  html[data-theme="light"] header .btn-ghost{color:var(--text);border-color:var(--border);}
+  html[data-theme="light"] body{background:var(--bg);color:var(--text);}
+  html[data-theme="light"] header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--border);}
+
+  .theme-switch{position:relative;width:64px;height:32px;min-width:64px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(90deg,#0b1220,#1e293b);cursor:pointer;flex:none}
+  .theme-switch .ts-knob{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .25s ease}
+  html[data-theme="light"] .theme-switch{background:linear-gradient(90deg,#bfdbfe,#fde68a);border-color:rgba(15,23,42,.18)}
+  html[data-theme="light"] .theme-switch .ts-knob{transform:translateX(32px)}
+  .lang-float{position:static;z-index:90;padding:10px 20px;border-radius:999px;border:2px solid var(--red,#e11d2a);background:rgba(15,15,18,.92);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}
+  html[data-theme="light"] .lang-float{background:#ffffff;color:#111827;box-shadow:0 8px 24px rgba(15,23,42,.18)}
+
+  /* ===== Hindi long-content blocks (Hindi mode only) ===== */
+  .hi-long{display:none;text-align:left;max-width:860px;margin:18px auto 26px;padding:22px 24px;border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--text);line-height:1.75}
+  html[lang="hi"] .hi-long{display:block}
+  html[lang="hi"] .en-long{display:none !important}
+  .hi-long .hi-title{font-size:1.3rem;font-weight:800;margin-bottom:12px;color:var(--text)}
+  .hi-long .hi-sub{font-size:1.05rem;font-weight:700;margin:18px 0 8px;color:var(--red-soft)}
+  .hi-long p{margin:0 0 12px;color:var(--muted)}
+  .hi-long strong{color:var(--text)}
+  .hi-long .hi-tag{color:var(--text)}
+  .hi-long .hi-en{font-weight:700;color:var(--red-soft) !important;font-size:.92rem}
+  .hi-long .hi-list{margin:6px 0 14px 18px;padding:0;list-style:disc;color:var(--muted)}
+  .hi-long .hi-list li{margin-bottom:6px}
+  .hi-long .hi-num{list-style:decimal}
+  .hi-long .hi-num li{margin-bottom:12px}
+  .hi-plans{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+  @media(min-width:800px){.hi-plans{grid-template-columns:repeat(3,1fr)}}
+  .hi-plan{border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--bg-soft)}
+  .hi-plan h4{font-size:1rem;font-weight:800;margin-bottom:6px;color:var(--text)}
+  .hi-price{font-weight:700;color:var(--red-soft) !important}
+  .hi-save{font-weight:700;color:#16a34a !important}
+  /* ===== One floating bar: Day/Night + Language, same line ===== */
+  .float-bar{position:fixed;left:14px;bottom:84px;z-index:90;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+  .float-bar .theme-float,.float-bar .lang-float{position:static;margin:0;white-space:nowrap}
+  @media (min-width:900px){.float-bar{bottom:24px}}
+  .theme-float{position:static;z-index:90;padding:10px 18px;border-radius:999px;border:2px solid var(--red,#e11d2a);background:rgba(15,15,18,.92);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}
+  html[data-theme="light"] .theme-float{background:#ffffff;color:#111827;box-shadow:0 8px 24px rgba(15,23,42,.18)}
+
+  html[lang="hi"], html[lang="hi"] body{font-family:"Noto Sans Devanagari","Mangal","Nirmala UI",system-ui,-apple-system,"Segoe UI",sans-serif}
+  .lang-toggle{font-weight:700;}
+
+  @media (max-width:480px){
+    .theme-switch{width:56px;min-width:56px;height:30px}
+    .theme-switch .ts-knob{width:24px;height:24px}
+    html[data-theme="light"] .theme-switch .ts-knob{transform:translateX(26px)}
+    .nav-login{padding:6px 10px;font-size:.78rem}
+    header .brand{min-width:0;flex:1 1 0;overflow:hidden;font-size:.95rem}
+    header .brand img{width:44px;height:44px;flex:0 0 44px}
+    header .brand span{display:none}
+    header .brand > div, header .brand span{white-space:nowrap}
+    header .container.nav{gap:6px}
+  }
+
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
@@ -59,9 +136,9 @@
   }
   .btn-primary{background:var(--red);color:#fff;box-shadow:0 6px 20px rgba(225,29,42,.35)}
   .btn-primary:hover{background:var(--red-soft);transform:translateY(-2px)}
-  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25)}
-  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-  .btn-wa{background:#25d366;color:#04240f}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(var(--tint),.25)}
+  .btn-ghost:hover{border-color:#fff;background:rgba(var(--tint),.06)}
+  .btn-wa{background:#25d366;color:var(--sk-04240f)}
   .btn-wa:hover{background:#2ee06f}
   .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
@@ -73,7 +150,7 @@
   }
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
-  .brand img{width:58px;height:58px;flex:0 0 58px;border-radius:50%;object-fit:contain;background:#080808;border:1px solid rgba(225,29,42,.45);padding:1px}
+  .brand img{width:58px;height:58px;flex:0 0 58px;border-radius:50%;object-fit:contain;background:var(--sk-080808);border:1px solid rgba(225,29,42,.45);padding:1px}
   .brand span small{display:block;color:var(--red);font-size:.62rem;letter-spacing:.18em;font-weight:700}
   .nav-links{display:none;gap:26px;align-items:center;font-size:.92rem;font-weight:600}
   .nav-links a{color:var(--muted);transition:color .15s}
@@ -113,7 +190,7 @@
     background:
       linear-gradient(115deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.72) 55%,rgba(10,10,10,.55) 100%),
       radial-gradient(1200px 600px at 80% 20%,rgba(225,29,42,.28),transparent 60%),
-      #0a0a0a;
+      var(--bg);
     padding:80px 0 60px;overflow:hidden;
   }
   .hero::after{
@@ -149,7 +226,7 @@
   /* STATS */
   .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
   .stat{
-    background:rgba(255,255,255,.03);border:1px solid var(--border);
+    background:rgba(var(--tint),.03);border:1px solid var(--border);
     border-radius:14px;padding:16px;text-align:center;
   }
   .stat strong{display:block;font-size:1.4rem;color:var(--red-soft)}
@@ -324,7 +401,7 @@
   /* STATES */
   .state{padding:40px 20px;text-align:center;color:var(--muted);font-size:.95rem}
   .state.error{color:#ff9aa3}
-  .skeleton{background:linear-gradient(90deg,#1a1a1a 25%,#242424 50%,#1a1a1a 75%);background-size:200% 100%;animation:sk 1.4s infinite;border-radius:12px}
+  .skeleton{background:linear-gradient(90deg,var(--card) 25%,var(--sk-242424) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.4s infinite;border-radius:12px}
   @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
   /* FOOTER */
@@ -549,7 +626,7 @@
 
 
   /* Added video and BMI tools */
-  .video-showcase{max-width:980px;margin:0 auto;background:#090909;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .video-showcase{max-width:980px;margin:0 auto;background:var(--sk-090909);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
   .video-showcase video{display:block;width:100%;max-height:560px;aspect-ratio:16/9;object-fit:cover;background:#000}
   .video-note{padding:12px 16px;color:var(--muted);font-size:.82rem}
   .bmi-card{max-width:650px;margin:0 auto;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -589,14 +666,14 @@
   }
   .container{max-width:1220px}
   section{padding:clamp(58px,7vw,96px) 0}
-  section:nth-of-type(even){background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,.008))}
+  section:nth-of-type(even){background:linear-gradient(180deg,rgba(var(--tint),.018),rgba(var(--tint),.008))}
   .section-head{margin-bottom:clamp(28px,4vw,48px)}
   .section-head h2{font-weight:850;letter-spacing:-.035em}
   .section-head p{font-size:1rem;line-height:1.8}
   .eyebrow{color:#ff5360;letter-spacing:.18em;font-size:.72rem}
   header{
     background:rgba(8,9,12,.88);
-    border-bottom:1px solid rgba(255,255,255,.09);
+    border-bottom:1px solid rgba(var(--tint),.09);
     box-shadow:0 8px 30px rgba(0,0,0,.18);
   }
   .nav{height:76px}
@@ -614,22 +691,22 @@
   }
   .nav-links a:hover::after{right:0}
   .nav-links a:hover{color:#fff}
-  .hamburger{border-radius:14px;background:#171a21;border-color:rgba(255,255,255,.12)}
-  .mobile-menu{background:#101218;border-color:rgba(255,255,255,.1)}
+  .hamburger{border-radius:14px;background:var(--sk-171a21);border-color:rgba(var(--tint),.12)}
+  .mobile-menu{background:var(--sk-101218);border-color:rgba(var(--tint),.1)}
   .mobile-menu a{padding:13px 15px}
   .hero{
     min-height:min(790px,88svh);
     background:
       linear-gradient(100deg,rgba(7,8,11,.97) 0%,rgba(7,8,11,.86) 48%,rgba(7,8,11,.48) 100%),
       radial-gradient(900px 520px at 88% 18%,rgba(237,28,46,.23),transparent 66%),
-      #08090c;
+      var(--sk-08090c);
   }
   .hero h1{font-weight:950;letter-spacing:-.055em;line-height:1.04}
   .hero h1 .accent{color:#ff3546;text-shadow:0 8px 32px rgba(237,28,46,.18)}
   .hero p.lead{color:#c0c3cb;line-height:1.85}
   .hero-badge{background:rgba(237,28,46,.12);border-color:rgba(255,70,85,.34)}
   .hero-media,.about-media{
-    border-radius:26px;border-color:rgba(255,255,255,.13);
+    border-radius:26px;border-color:rgba(var(--tint),.13);
     box-shadow:0 28px 70px rgba(0,0,0,.48),0 0 0 1px rgba(237,28,46,.08);
   }
   .btn{
@@ -638,23 +715,23 @@
     transition:transform .2s ease,background .2s ease,box-shadow .2s ease,border-color .2s ease;
   }
   .btn-primary{
-    background:linear-gradient(135deg,#ff3446,#c90d20);
-    box-shadow:0 10px 25px rgba(237,28,46,.23),inset 0 1px 0 rgba(255,255,255,.18)
+    background:linear-gradient(135deg,#ff3446,var(--sk-c90d20));
+    box-shadow:0 10px 25px rgba(237,28,46,.23),inset 0 1px 0 rgba(var(--tint),.18)
   }
   .btn-primary:hover{background:linear-gradient(135deg,#ff5360,#df1529);box-shadow:0 14px 30px rgba(237,28,46,.3)}
-  .btn-ghost{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.2)}
-  .btn-ghost:hover{border-color:rgba(255,255,255,.48);background:rgba(255,255,255,.08)}
+  .btn-ghost{background:rgba(var(--tint),.035);border-color:rgba(var(--tint),.2)}
+  .btn-ghost:hover{border-color:rgba(var(--tint),.48);background:rgba(var(--tint),.08)}
   .btn-wa{box-shadow:0 8px 22px rgba(37,211,102,.15)}
   .stats{gap:12px}
   .stat{
-    background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
-    border-color:rgba(255,255,255,.1);border-radius:16px;padding:19px 12px;
+    background:linear-gradient(145deg,rgba(var(--tint),.055),rgba(var(--tint),.018));
+    border-color:rgba(var(--tint),.1);border-radius:16px;padding:19px 12px;
   }
   .stat strong{font-size:1.55rem;color:#ff5360}
   .stat span{letter-spacing:.07em}
   .card{
-    background:linear-gradient(155deg,#1b1e26,#14161c);
-    border-color:rgba(255,255,255,.09);border-radius:20px;
+    background:linear-gradient(155deg,var(--sk-1b1e26),var(--sk-14161c));
+    border-color:rgba(var(--tint),.09);border-radius:20px;
     box-shadow:0 8px 24px rgba(0,0,0,.13);
   }
   .card:hover{
@@ -674,42 +751,42 @@
     content:"";position:absolute;inset:0 0 auto;height:3px;
     background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.8
   }
-  .badge-offer{background:linear-gradient(135deg,#ff4655,#c90d20);box-shadow:0 5px 16px rgba(237,28,46,.25)}
-  .gallery-item{border-radius:16px;border-color:rgba(255,255,255,.12);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+  .badge-offer{background:linear-gradient(135deg,#ff4655,var(--sk-c90d20));box-shadow:0 5px 16px rgba(237,28,46,.25)}
+  .gallery-item{border-radius:16px;border-color:rgba(var(--tint),.12);box-shadow:0 8px 22px rgba(0,0,0,.2)}
   .gallery-item:focus-visible{outline:2px solid var(--red-soft);outline-offset:3px}
   .rule,.hours-card,.faq-item,.contact-item{
-    background:linear-gradient(145deg,#1a1d24,#13151b);
-    border-color:rgba(255,255,255,.09);border-radius:16px;
+    background:linear-gradient(145deg,var(--sk-1a1d24),var(--sk-13151b));
+    border-color:rgba(var(--tint),.09);border-radius:16px;
   }
-  .rule .num{background:linear-gradient(135deg,#ff4655,#c90d20);border-radius:10px}
+  .rule .num{background:linear-gradient(135deg,#ff4655,var(--sk-c90d20));border-radius:10px}
   .hours-row{padding:14px 0}
   .hours-row .time{color:#ff6672}
-  .map-embed{border-radius:20px;border-color:rgba(255,255,255,.13);box-shadow:var(--shadow)}
+  .map-embed{border-radius:20px;border-color:rgba(var(--tint),.13);box-shadow:var(--shadow)}
   .field input,.field textarea{
-    background:#101218;border-color:rgba(255,255,255,.13);border-radius:12px;
+    background:var(--sk-101218);border-color:rgba(var(--tint),.13);border-radius:12px;
     transition:border-color .2s ease,box-shadow .2s ease,background .2s ease
   }
   .field input:focus,.field textarea:focus{
-    border-color:#ff5360;box-shadow:0 0 0 4px rgba(237,28,46,.1);background:#12151c
+    border-color:#ff5360;box-shadow:0 0 0 4px rgba(237,28,46,.1);background:var(--sk-12151c)
   }
   .faq-item{transition:border-color .2s ease}
   .faq-item:hover{border-color:rgba(255,70,85,.32)}
   .faq-item summary{padding:19px 21px}
   .faq-item .answer{line-height:1.8}
-  footer{background:#0d0f14;border-top-color:rgba(255,255,255,.1)}
+  footer{background:var(--sk-0d0f14);border-top-color:rgba(var(--tint),.1)}
   footer h4{font-size:1rem}
   footer a:hover{color:#ff6672}
   .mobile-bar{
-    background:rgba(9,10,14,.96);border-top-color:rgba(255,255,255,.12);
+    background:rgba(9,10,14,.96);border-top-color:rgba(var(--tint),.12);
     box-shadow:0 -10px 30px rgba(0,0,0,.22)
   }
-  .to-top{background:linear-gradient(135deg,#ff4655,#c90d20);box-shadow:0 8px 24px rgba(237,28,46,.35)}
+  .to-top{background:linear-gradient(135deg,#ff4655,var(--sk-c90d20));box-shadow:0 8px 24px rgba(237,28,46,.35)}
   @media(max-width:640px){
     .nav{height:66px}
     .brand img{width:40px;height:40px;flex-basis:40px}
     .hero{background:
       linear-gradient(180deg,rgba(7,8,11,.94),rgba(7,8,11,.78)),
-      radial-gradient(600px 420px at 85% 15%,rgba(237,28,46,.2),transparent 70%),#08090c}
+      radial-gradient(600px 420px at 85% 15%,rgba(237,28,46,.2),transparent 70%),var(--sk-08090c)}
     .hero-actions{display:grid;grid-template-columns:1fr}
     .hero-actions .btn{width:100%}
     .stats{gap:9px;margin-top:30px}
@@ -732,7 +809,7 @@
   .nav-links a.active::after{right:0}
   .hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px}
   .hero-tags .hero-badge{margin-bottom:0}
-  .open-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#d7d9df}
+  .open-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid rgba(var(--tint),.14);background:rgba(var(--tint),.05);color:#d7d9df}
   .open-badge i{width:8px;height:8px;border-radius:50%;background:#8b8f99;flex:none}
   .open-badge.on{border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.1);color:#86f0b0}
   .open-badge.on i{background:#25d366;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 1.8s infinite}
@@ -753,12 +830,12 @@
   .gallery-item .gallery-caption{opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
   .gallery-item:hover .gallery-caption,.gallery-item:focus-visible .gallery-caption{opacity:1;transform:none}
   @media(hover:none){.gallery-item .gallery-caption{opacity:1;transform:none}}
-  .trainer-card .photo{background:linear-gradient(160deg,#20242d,#12141a)}
+  .trainer-card .photo{background:linear-gradient(160deg,var(--sk-20242d),var(--sk-12141a))}
 
   /* video */
   .video-stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
   .video-stage video,.video-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;aspect-ratio:auto;max-height:none}
-  .video-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ff3446,#c90d20);color:#fff;font-size:1.9rem;display:grid;place-items:center;padding-left:6px;box-shadow:0 0 0 10px rgba(237,28,46,.22),0 18px 40px rgba(0,0,0,.5);transition:transform .2s,opacity .25s;z-index:3}
+  .video-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ff3446,var(--sk-c90d20));color:#fff;font-size:1.9rem;display:grid;place-items:center;padding-left:6px;box-shadow:0 0 0 10px rgba(237,28,46,.22),0 18px 40px rgba(0,0,0,.5);transition:transform .2s,opacity .25s;z-index:3}
   .video-play:hover{transform:scale(1.07)}
   .video-stage.playing .video-play{opacity:0;pointer-events:none}
   .video-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));pointer-events:none;transition:opacity .3s;z-index:2}
@@ -771,7 +848,7 @@
   @keyframes vslide{0%{opacity:0;transform:scale(1)}5%{opacity:1}20%{opacity:1;transform:scale(1.08)}26%{opacity:0}100%{opacity:0}}
 
   /* lightbox nav */
-  .lb-nav{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.7rem;display:grid;place-items:center;z-index:3;transition:background .2s}
+  .lb-nav{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;background:rgba(var(--tint),.14);color:#fff;font-size:1.7rem;display:grid;place-items:center;z-index:3;transition:background .2s}
   .lb-nav:hover{background:rgba(237,28,46,.85)}
   .lb-nav.prev{left:14px}.lb-nav.next{right:14px}
   .lb-cap{margin-top:12px;text-align:center;color:#d7d9df;font-size:.88rem}
@@ -779,13 +856,13 @@
   @media(max-width:640px){.lb-nav{width:38px;height:38px;font-size:1.4rem}.lb-nav.prev{left:6px}.lb-nav.next{right:6px}}
 
   /* form */
-  .field select{width:100%;padding:13px 16px;border-radius:12px;background:#101218;border:1px solid rgba(255,255,255,.13);color:#fff;font:inherit;font-size:16px;outline:none}
+  .field select{width:100%;padding:13px 16px;border-radius:12px;background:var(--sk-101218);border:1px solid rgba(var(--tint),.13);color:#fff;font:inherit;font-size:16px;outline:none}
   .field select:focus{border-color:#ff5360;box-shadow:0 0 0 4px rgba(237,28,46,.1)}
   .form-actions{display:grid;gap:10px}
   @media(min-width:520px){.form-actions{grid-template-columns:1fr 1fr}}
 
   /* desktop floating whatsapp */
-  .wa-float{position:fixed;left:20px;bottom:22px;z-index:65;display:none;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#25d366;color:#04240f;font-weight:800;font-size:.9rem;box-shadow:0 10px 28px rgba(37,211,102,.35);transition:transform .2s}
+  .wa-float{position:fixed;left:20px;bottom:22px;z-index:65;display:none;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#25d366;color:var(--sk-04240f);font-weight:800;font-size:.9rem;box-shadow:0 10px 28px rgba(37,211,102,.35);transition:transform .2s}
   .wa-float:hover{transform:translateY(-3px)}
   @media(min-width:960px){.wa-float{display:inline-flex}}
 
@@ -795,33 +872,33 @@
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none;transition:none}.video-fallback img:first-child{opacity:1;animation:none}.open-badge.on i{animation:none}}
 
   /* ===== v3 UPDATE: smart tools, visit booking, plan pricing, extras ===== */
-  .announce{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 44px 9px 16px;background:linear-gradient(90deg,#c90d20,#ff3446);color:#fff;font-size:.86rem;font-weight:700;text-align:center;position:relative}
+  .announce{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 44px 9px 16px;background:linear-gradient(90deg,var(--sk-c90d20),#ff3446);color:#fff;font-size:.86rem;font-weight:700;text-align:center;position:relative}
   .announce[hidden]{display:none}
-  .announce a{background:#fff;color:#c90d20;border-radius:999px;padding:3px 12px;font-size:.78rem}
+  .announce a{background:#fff;color:var(--sk-c90d20);border-radius:999px;padding:3px 12px;font-size:.78rem}
   .announce button{position:absolute;right:10px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.2);color:#fff;font-size:.9rem}
   .permonth{margin:-10px 0 16px;color:#d7d9df;font-size:.86rem;font-weight:700}
   .permonth b{margin-left:6px;padding:2px 9px;border-radius:999px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.4);color:#86f0b0;font-size:.72rem}
   .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
-  .tabs button{padding:11px 20px;border-radius:12px;background:#171a21;border:1px solid rgba(255,255,255,.12);color:#c3c6ce;font-weight:800;font-size:.9rem;transition:all .2s}
-  .tabs button[aria-selected="true"]{background:linear-gradient(135deg,#ff3446,#c90d20);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(237,28,46,.25)}
-  .tool-panel,.visit-card{max-width:900px;margin:0 auto;padding:clamp(16px,3vw,28px);background:linear-gradient(145deg,#1a1d24,#13151b);border:1px solid rgba(255,255,255,.09);border-radius:20px;display:grid;gap:16px}
+  .tabs button{padding:11px 20px;border-radius:12px;background:var(--sk-171a21);border:1px solid rgba(var(--tint),.12);color:#c3c6ce;font-weight:800;font-size:.9rem;transition:all .2s}
+  .tabs button[aria-selected="true"]{background:linear-gradient(135deg,#ff3446,var(--sk-c90d20));border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(237,28,46,.25)}
+  .tool-panel,.visit-card{max-width:900px;margin:0 auto;padding:clamp(16px,3vw,28px);background:linear-gradient(145deg,var(--sk-1a1d24),var(--sk-13151b));border:1px solid rgba(var(--tint),.09);border-radius:20px;display:grid;gap:16px}
   .tool-panel[hidden]{display:none}
   .tool-grid{display:grid;gap:14px;grid-template-columns:1fr}
   @media(min-width:600px){.tool-grid{grid-template-columns:repeat(3,1fr)}.visit-grid{grid-template-columns:repeat(2,1fr)!important}}
   .visit-grid{display:grid;gap:14px;grid-template-columns:1fr}
-  .tool-out{padding:16px;border-radius:14px;background:#101218;border:1px dashed rgba(255,255,255,.14);color:var(--muted);font-size:.92rem}
+  .tool-out{padding:16px;border-radius:14px;background:var(--sk-101218);border:1px dashed rgba(var(--tint),.14);color:var(--muted);font-size:.92rem}
   .tool-out.has{border-style:solid;border-color:rgba(255,70,85,.3);color:var(--text)}
   .tool-err{color:#ff9aa3;font-weight:700}
   .res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
   @media(min-width:600px){.res-grid{grid-template-columns:repeat(3,1fr)}}
-  .res{padding:14px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);text-align:center}
+  .res{padding:14px 10px;border-radius:14px;background:rgba(var(--tint),.04);border:1px solid rgba(var(--tint),.09);text-align:center}
   .res strong{display:block;font-size:1.35rem;color:#ff5360;line-height:1.2}
   .res span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
   .res.main{background:rgba(237,28,46,.12);border-color:rgba(255,70,85,.4)}
   .tool-note{font-size:.78rem;color:var(--muted);margin-top:6px}
   .week{display:grid;gap:12px;margin-bottom:12px}
   @media(min-width:700px){.week{grid-template-columns:repeat(2,1fr)}}
-  .day-card{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+  .day-card{padding:16px;border-radius:14px;background:rgba(var(--tint),.04);border:1px solid rgba(var(--tint),.09)}
   .day-card h4{font-size:.98rem;margin-bottom:8px}
   .day-card h4 em{font-style:normal;color:#ff5360;margin-right:6px}
   .day-card ol{padding-left:20px;color:#c9ccd4;font-size:.88rem;display:grid;gap:4px}
@@ -1076,7 +1153,7 @@
   .ff-modal{max-width:none;width:100%;height:100vh;height:100dvh;border-radius:0;border:0;padding:0 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
   .ff-dash-head{position:sticky;top:0;z-index:3;background:var(--card);margin:0 -14px 12px;padding:14px 56px 12px 14px;border-bottom:1px solid var(--border)}
   .ff-dash-head h3{font-size:1.05rem}
-  .ff-close{top:10px;right:10px;z-index:5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px}
+  .ff-close{top:10px;right:10px;z-index:5;background:rgba(var(--tint),.12);border:1px solid rgba(var(--tint),.25);color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px}
   .ff-dash-grid{grid-template-columns:1fr;gap:12px}
   .ff-card-sm{padding:12px}
   .ff-kv{font-size:.9rem}
@@ -1157,13 +1234,13 @@
 <section id="home" class="hero">
   <div class="container hero-inner">
     <div>
-      <div class="hero-tags"><div class="hero-badge">🔥 Welcome to Force Fitness Unisex Gym</div><span class="open-badge" id="openStatus" hidden></span></div>
-      <h1>Train Hard.<br><span class="accent">Stay Strong.</span><br>Live Better.</h1>
+      <div class="hero-tags"><div class="hero-badge" id="heroBadge">🔥 Welcome to Force Fitness Unisex Gym</div><span class="open-badge" id="openStatus" hidden></span></div>
+      <h1 id="heroHeadline">Train Hard.<br><span class="accent">Stay Strong.</span><br>Live Better.</h1>
       <p class="lead" id="heroIntro">
         A unisex fitness space for strength training, cardio, conditioning, and building healthier everyday habits.
       </p>
       <div class="hero-actions">
-        <a href="#plans" class="btn btn-primary">Join Now →</a>
+        <a href="#plans" class="btn btn-primary" id="heroPrimaryCta">Join Now →</a>
         <a href="#gym-video" class="btn btn-ghost">▶ Watch Video</a>
       </div>
       <div class="stats">
@@ -1185,14 +1262,40 @@
     <div class="section-head">
       <span class="eyebrow">About Us</span>
       <h2>More Than a Gym. A Lifestyle.</h2>
-      <p id="aboutSub">A motivating unisex workout environment for women and men at different fitness levels.</p>
+      <p class="en-long" id="aboutSub">A motivating unisex workout environment for women and men at different fitness levels.</p>
     </div>
+<div class="hi-long">
+  <h3 class="hi-title">Force Fitness Point में आपका हार्दिक स्वागत है!</h3>
+  <p>Force Fitness Point सिर्फ एक जिम नहीं, बल्कि एक ऐसी जगह है जहाँ आप अपने शरीर को स्वस्थ, मजबूत और आत्मविश्वासी बनाने की दिशा में एक नई शुरुआत करते हैं।</p>
+  <p>हमारा उद्देश्य हर व्यक्ति को फिटनेस के प्रति जागरूक बनाना और उन्हें एक स्वस्थ एवं बेहतर जीवनशैली अपनाने के लिए प्रेरित करना है।</p>
+  <p>आज की व्यस्त जीवनशैली में अपने स्वास्थ्य और शरीर का ध्यान रखना बेहद जरूरी है। इसी सोच के साथ Force Fitness Point में हम आपको एक ऐसा फिटनेस वातावरण प्रदान करने का प्रयास करते हैं, जहाँ आप अपने फिटनेस लक्ष्यों को सही मार्गदर्शन और नियमित अभ्यास के साथ हासिल कर सकें।</p>
+  <h4 class="hi-sub">हमारी सोच और उद्देश्य</h4>
+  <p>हमारा मानना है कि फिटनेस केवल मांसपेशियाँ बनाने या वजन कम करने तक सीमित नहीं है। फिटनेस का वास्तविक अर्थ है – स्वस्थ शरीर, मजबूत मन और आत्मविश्वास से भरपूर जीवन।</p>
+  <p>चाहे आपका लक्ष्य वजन कम करना हो, मसल्स बनाना हो, स्टैमिना बढ़ाना हो या अपनी शारीरिक क्षमता को बेहतर बनाना हो, Force Fitness Point में हम आपकी फिटनेस यात्रा को सही दिशा देने के लिए प्रतिबद्ध हैं।</p>
+  <h4 class="hi-sub">हमारी विशेषताएँ</h4>
+  <ul class="hi-list">
+    <li>आधुनिक जिम उपकरण और वर्कआउट सुविधाएँ।</li>
+    <li>पुरुषों और महिलाओं के लिए Unisex Gym Environment।</li>
+    <li>अनुभवी ट्रेनर्स द्वारा वर्कआउट मार्गदर्शन।</li>
+    <li>Strength Training और Muscle Building।</li>
+    <li>Weight Loss और Weight Gain Programs।</li>
+    <li>Fitness और Endurance Training।</li>
+    <li>व्यक्तिगत फिटनेस लक्ष्यों के अनुसार मार्गदर्शन।</li>
+  </ul>
+  <h4 class="hi-sub">हमारा विश्वास</h4>
+  <p>हम मानते हैं कि हर व्यक्ति की फिटनेस यात्रा अलग होती है। इसलिए हम हर सदस्य को नियमित अभ्यास, अनुशासन और सही मार्गदर्शन के महत्व को समझने के लिए प्रेरित करते हैं।</p>
+  <p>हमारे लिए हर सदस्य की मेहनत, प्रगति और उपलब्धि महत्वपूर्ण है।</p>
+  <p class="hi-tag"><strong>आइए, आज से शुरुआत करें!</strong> आपकी फिटनेस यात्रा का पहला कदम आज ही हो सकता है।</p>
+  <p class="hi-tag">Force Fitness Point – जहाँ मेहनत बनती है ताकत, अनुशासन बनता है आदत और फिटनेस बनती है जीवनशैली!</p>
+  <p class="hi-en">Your Fitness, Our Commitment!</p>
+</div>
+
     <div class="about-wrap">
       <div class="about-media" id="aboutMedia">
         <div class="placeholder">Gym photo loading…</div>
       </div>
       <div class="about-text">
-        <p id="aboutText">Loading gym introduction…</p>
+        <p id="aboutText" class="en-long">Loading gym introduction…</p>
         <div class="pill-list" id="aboutPills"></div>
       </div>
     </div>
@@ -1205,8 +1308,28 @@
     <div class="section-head">
       <span class="eyebrow">Facilities</span>
       <h2>Everything You Need to Succeed</h2>
-      <p>Explore strength, cardio, and functional fitness options. Ask the gym team to confirm currently available facilities.</p>
+      <p class="en-long">Explore strength, cardio, and functional fitness options. Ask the gym team to confirm currently available facilities.</p>
     </div>
+<div class="hi-long">
+  <h3 class="hi-title">हमारी सुविधाएँ – Our Facilities</h3>
+  <p>हमारा उद्देश्य आपको एक ऐसा फिटनेस वातावरण प्रदान करना है, जहाँ आप अपनी जरूरत और फिटनेस लक्ष्य के अनुसार वर्कआउट कर सकें।</p>
+  <p>हम फिटनेस, अनुशासन और बेहतर स्वास्थ्य को प्राथमिकता देते हैं। इसी उद्देश्य से हम अपने सदस्यों के लिए विभिन्न प्रकार की वर्कआउट सुविधाएँ और ट्रेनिंग मार्गदर्शन उपलब्ध कराने का प्रयास करते हैं।</p>
+  <ol class="hi-list hi-num">
+    <li><strong>आधुनिक जिम उपकरण (Modern Gym Equipment)</strong><br>अपनी फिटनेस और शारीरिक क्षमता को बेहतर बनाने के लिए विभिन्न प्रकार के जिम उपकरणों के साथ वर्कआउट करने की सुविधा।</li>
+    <li><strong>स्ट्रेंथ ट्रेनिंग (Strength Training)</strong><br>शरीर की ताकत बढ़ाने, मांसपेशियों को मजबूत बनाने और शारीरिक क्षमता विकसित करने के लिए।</li>
+    <li><strong>कार्डियो वर्कआउट (Cardio Workout)</strong><br>हृदय स्वास्थ्य, स्टैमिना और शारीरिक सक्रियता को बेहतर बनाने के लिए।</li>
+    <li><strong>वेट लॉस ट्रेनिंग (Weight Loss Training)</strong><br>शरीर की अतिरिक्त चर्बी कम करने और फिटनेस को बेहतर बनाने के लिए नियमित वर्कआउट एवं ट्रेनिंग मार्गदर्शन।</li>
+    <li><strong>मसल्स बिल्डिंग (Muscle Building)</strong><br>मांसपेशियों का विकास करने, शरीर को मजबूत बनाने और बेहतर बॉडी शेप पाने के लिए।</li>
+    <li><strong>पर्सनल ट्रेनिंग गाइडेंस (Personal Training Guidance)</strong><br>सदस्यों के फिटनेस लक्ष्य और क्षमता के अनुसार ट्रेनर्स द्वारा सही तकनीक और मार्गदर्शन।</li>
+    <li><strong>वेट गेन एवं बॉडी फिटनेस (Weight Gain & Body Fitness)</strong><br>स्वस्थ तरीके से वजन बढ़ाने, मांसपेशियों का विकास करने और शारीरिक फिटनेस बेहतर बनाने के लिए मार्गदर्शन।</li>
+    <li><strong>Unisex Gym Environment</strong><br>महिलाओं और पुरुषों दोनों के लिए एक स्वागत योग्य और सकारात्मक फिटनेस वातावरण।</li>
+    <li><strong>अनुभवी ट्रेनर्स का मार्गदर्शन (Professional Trainer Guidance)</strong><br>वर्कआउट की सही तकनीक, व्यायाम के तरीके और नियमित अभ्यास के महत्व को समझने के लिए ट्रेनर्स का मार्गदर्शन।</li>
+    <li><strong>फिटनेस के लिए सकारात्मक वातावरण (Motivational Fitness Environment)</strong><br>एक ऐसा वातावरण जहाँ आपको नियमित व्यायाम करने, अनुशासन बनाए रखने और अपने लक्ष्यों की ओर आगे बढ़ने की प्रेरणा मिले।</li>
+  </ol>
+  <p class="hi-tag"><strong>हमारी सुविधाएँ, आपका बेहतर स्वास्थ्य!</strong> चाहे आप पहली बार जिम जॉइन कर रहे हों या पहले से फिटनेस ट्रेनिंग कर रहे हों, Force Fitness Point में अपनी फिटनेस यात्रा को एक नई दिशा दें। आज ही जुड़ें!</p>
+  <p class="hi-en">FORCE FITNESS POINT – Train Hard. Stay Strong. Live Healthy!</p>
+</div>
+
     <div class="grid grid-3" id="facilitiesGrid">
       <div class="skeleton" style="height:180px"></div>
       <div class="skeleton" style="height:180px"></div>
@@ -1243,8 +1366,28 @@
     <div class="section-head">
       <span class="eyebrow">Training Programs</span>
       <h2>Programs Built Around You</h2>
-      <p>Choose a program that matches your goals and fitness level.</p>
+      <p class="en-long">Choose a program that matches your goals and fitness level.</p>
     </div>
+<div class="hi-long">
+  <h3 class="hi-title">हमारे फिटनेस प्रोग्राम – Our Fitness Programs</h3>
+  <p class="hi-tag"><strong>आपका लक्ष्य, हमारी प्रेरणा!</strong></p>
+  <p>Force Fitness Point में हम मानते हैं कि हर व्यक्ति का फिटनेस लक्ष्य अलग होता है। किसी का सपना वजन कम करना है, कोई मसल्स बनाना चाहता है, तो कोई अपनी ताकत और स्टैमिना बढ़ाना चाहता है।</p>
+  <p>इसीलिए हम अलग-अलग फिटनेस लक्ष्यों को ध्यान में रखते हुए विभिन्न प्रकार के वर्कआउट प्रोग्राम और ट्रेनिंग मार्गदर्शन प्रदान करते हैं।</p>
+  <ol class="hi-list hi-num">
+    <li><strong>वेट लॉस प्रोग्राम (Weight Loss Program)</strong><br>अतिरिक्त वजन कम करने और बेहतर फिटनेस लेवल पाने के लिए। इसमें कार्डियो, स्ट्रेंथ ट्रेनिंग और नियमित वर्कआउट शामिल हैं।</li>
+    <li><strong>मसल्स बिल्डिंग प्रोग्राम (Muscle Building Program)</strong><br>मजबूत और आकर्षक शरीर बनाने के लिए। इसमें Strength Training, Resistance Exercises और सही तकनीक पर ध्यान दिया जाता है।</li>
+    <li><strong>वेट गेन प्रोग्राम (Weight Gain Program)</strong><br>स्वस्थ तरीके से वजन बढ़ाने और मांसपेशियों के विकास के लिए। इसमें नियमित ट्रेनिंग, सही खान-पान और मार्गदर्शन पर ध्यान दिया जाता है।</li>
+    <li><strong>स्ट्रेंथ ट्रेनिंग प्रोग्राम (Strength Training Program)</strong><br>शारीरिक ताकत और मांसपेशियों की क्षमता बढ़ाने के लिए। इसमें विभिन्न Resistance Exercises और Weight Training शामिल हैं।</li>
+    <li><strong>कार्डियो एवं स्टैमिना प्रोग्राम (Cardio & Endurance Program)</strong><br>सहनशक्ति, सक्रियता और शारीरिक क्षमता बेहतर बनाने के लिए कार्डियो और एंड्योरेंस ट्रेनिंग।</li>
+    <li><strong>बॉडी ट्रांसफॉर्मेशन प्रोग्राम (Body Transformation Program)</strong><br>फिटनेस, मसल्स और बॉडी शेप में सकारात्मक बदलाव के लिए। इसमें नियमित वर्कआउट और प्रगति पर ध्यान दिया जाता है।</li>
+    <li><strong>पर्सनल ट्रेनिंग प्रोग्राम (Personal Training Program)</strong><br>व्यक्तिगत फिटनेस लक्ष्यों के अनुसार ट्रेनर द्वारा विशेष मार्गदर्शन, सही Exercise Techniques, Workout Planning और Progress Monitoring के साथ।</li>
+    <li><strong>बिगिनर फिटनेस प्रोग्राम (Beginner Fitness Program)</strong><br>पहली बार जिम शुरू करने वालों के लिए। इसमें व्यायाम की बुनियादी जानकारी और धीरे-धीरे वर्कआउट की आदत विकसित करने पर ध्यान दिया जाता है।</li>
+    <li><strong>महिला फिटनेस प्रोग्राम (Women's Fitness Program)</strong><br>महिलाओं की फिटनेस, ताकत और आत्मविश्वास बढ़ाने के लिए। इसमें Strength Training, Cardio और व्यक्तिगत लक्ष्यों के अनुसार वर्कआउट मार्गदर्शन शामिल है।</li>
+  </ol>
+  <p class="hi-tag"><strong>आपकी फिटनेस यात्रा, हमारी जिम्मेदारी!</strong> चाहे आपका लक्ष्य वजन कम करना हो, मसल्स बनाना हो, ताकत बढ़ाना हो या शरीर को बेहतर आकार देना हो – सही दिशा में नियमित मेहनत आपको लक्ष्य के करीब ले जाती है।</p>
+  <p class="hi-en">FORCE FITNESS POINT · Your Goal. Your Dedication. Our Guidance. Train Hard. Stay Strong. Live Healthy!</p>
+</div>
+
     <div class="grid grid-3" id="programsGrid">
       <div class="skeleton" style="height:200px"></div>
       <div class="skeleton" style="height:200px"></div>
@@ -1259,8 +1402,53 @@
     <div class="section-head">
       <span class="eyebrow">Membership Plans</span>
       <h2>Flexible Membership Plans</h2>
-      <p>Sample demo membership fees are shown below for website testing. Confirm and replace all prices before publishing.</p>
+      <p class="en-long">Sample demo membership fees are shown below for website testing. Confirm and replace all prices before publishing.</p>
     </div>
+<div class="hi-long">
+  <h3 class="hi-title">हमारी सदस्यता योजनाएँ (Membership Plans)</h3>
+  <p class="hi-tag"><strong>आपकी फिटनेस की शुरुआत, हमारे साथ!</strong></p>
+  <p>Force Fitness Point में हम आपकी सुविधा और फिटनेस लक्ष्यों को ध्यान में रखते हुए अलग-अलग सदस्यता योजनाएँ लेकर आए हैं। चाहे आप पहली बार जिम शुरू कर रहे हों या लंबे समय तक फिटनेस बनाए रखना चाहते हों, अपनी जरूरत के अनुसार सही योजना चुनें।</p>
+  <div class="hi-plans">
+    <div class="hi-plan">
+      <h4>1. मासिक फिटनेस योजना (Monthly Starter)</h4>
+      <p class="hi-price">मासिक शुल्क: ₹999 · अवधि: 1 महीना</p>
+      <p>पहली बार जिम शुरू करने या एक महीने के लिए हमारी सुविधाओं का अनुभव लेने के लिए।</p>
+      <ul class="hi-list">
+        <li>निर्धारित समय-सारणी के अनुसार जिम में प्रवेश।</li>
+        <li>शुरुआती वर्कआउट का परिचय एवं मार्गदर्शन।</li>
+        <li>नए सदस्यों के लिए बेसिक एक्सरसाइज रूटीन।</li>
+        <li>सदस्यों की सहायता एवं सहयोग।</li>
+      </ul>
+    </div>
+    <div class="hi-plan">
+      <h4>2. त्रैमासिक फिटनेस योजना (Quarterly Fitness)</h4>
+      <p class="hi-price">कुल शुल्क: ₹2,499 · अवधि: 3 महीने</p>
+      <p>नियमित व्यायाम की आदत विकसित करने के लिए तीन महीने की योजना।</p>
+      <ul class="hi-list">
+        <li>तीन महीने की जिम सदस्यता।</li>
+        <li>वर्कआउट रूटीन के लिए मार्गदर्शन।</li>
+        <li>फिटनेस प्रगति पर समय-समय पर चर्चा।</li>
+        <li>नियमित व्यायाम और अनुशासन विकसित करने में सहयोग।</li>
+      </ul>
+      <p class="hi-save">प्रति माह औसत खर्च: लगभग ₹833 · मासिक योजना से लगभग 17% की बचत!</p>
+    </div>
+    <div class="hi-plan">
+      <h4>3. वार्षिक स्ट्रेंथ योजना (Annual Strength)</h4>
+      <p class="hi-price">कुल शुल्क: ₹7,999 · अवधि: 12 महीने</p>
+      <p>पूरे वर्ष अपनी फिटनेस, ताकत और शारीरिक क्षमता बेहतर बनाने के लिए।</p>
+      <ul class="hi-list">
+        <li>पूरे 12 महीने की जिम सदस्यता।</li>
+        <li>लंबे समय के फिटनेस लक्ष्यों के लिए मार्गदर्शन।</li>
+        <li>वर्कआउट रूटीन की समय-समय पर समीक्षा।</li>
+        <li>नियमित ट्रेनिंग और निरंतरता बनाए रखने में सहयोग।</li>
+      </ul>
+      <p class="hi-save">प्रति माह औसत खर्च: लगभग ₹667 · मासिक योजना से लगभग 33% की बचत!</p>
+    </div>
+  </div>
+  <p class="hi-tag"><strong>अपनी फिटनेस का सही चुनाव करें!</strong> आपका फिटनेस लक्ष्य चाहे छोटा हो या बड़ा, शुरुआत करना सबसे महत्वपूर्ण है। आज ही अपनी पसंद की योजना चुनें।</p>
+  <p class="hi-en">FORCE FITNESS POINT · आपकी फिटनेस, हमारा संकल्प! Train Hard. Stay Strong. Live Healthy!</p>
+</div>
+
     <div class="grid grid-3" id="plansGrid">
       <div class="skeleton" style="height:300px"></div>
       <div class="skeleton" style="height:300px"></div>
@@ -1419,7 +1607,7 @@
     <div class="section-head">
       <span class="eyebrow">Timings</span>
       <h2>Gym Opening Hours</h2>
-      <p>Monday to Saturday: 6:00–11:00 AM and 5:00–10:00 PM. Sunday: Closed.</p>
+      <p id="hoursSubtitle">Monday to Saturday: 6:00–11:00 AM and 5:00–10:00 PM. Sunday: Closed.</p>
     </div>
     <div class="open-wrap"><span class="open-badge" id="openStatus2" hidden></span></div>
     <div class="hours-card" id="hoursCard">
@@ -1434,7 +1622,7 @@
     <div class="section-head">
       <span class="eyebrow">Find Us</span>
       <h2>Our Location</h2>
-      <p>Visit Force Fitness Unisex Gym at Shivgiri Chowk, Koradi Road, Om Nagar, Shambhu Nagar, Nagpur.</p>
+      <p id="locationSub">Visit Force Fitness Unisex Gym at Shivgiri Chowk, Koradi Road, Om Nagar, Shambhu Nagar, Nagpur.</p>
     </div>
     <div class="location-wrap">
       <div>
@@ -1560,11 +1748,11 @@
         <a id="footerPhone" href="#">Phone</a>
         <a id="footerEmail" href="#">Email</a>
         <a id="footerWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#location">Shivgiri Chowk, Plot No. 1, Koradi Road, Opp. Hanuman Mandir, Om Nagar, Shambhu Nagar, Nagpur, Maharashtra 440014</a>
+        <a id="footerAddressLink" href="#location">Shivgiri Chowk, Plot No. 1, Koradi Road, Opp. Hanuman Mandir, Om Nagar, Shambhu Nagar, Nagpur, Maharashtra 440014</a>
       </div>
     </div>
     <div class="footer-bottom">
-      © <span id="year"></span> Force Fitness Unisex Gym. All rights reserved.
+      © <span id="year"></span> <span id="footerBrand">Force Fitness Unisex Gym</span>. All rights reserved.
     </div>
   </div>
 </footer>
@@ -1591,14 +1779,15 @@
 </div>
 <!-- ================= SCRIPT ================= -->
 <script>
-/* FORCE FITNESS UNISEX GYM | Offline-first sample website
-   All demo content, enquiries and settings are stored in this browser's localStorage.
-   No Supabase, API key, external image CDN or backend is required for this demo. */
+/* FORCE FITNESS UNISEX GYM | Live Supabase-Synced Website
+   All website settings, sections, and enquiries sync directly with Supabase (in-memory only, no browser storage). */
 (() => {
   'use strict';
+  const SUPABASE_URL = 'https://ckaqerbugcngpqcoagsv.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_DcPyxS36arl0kpugUNeCYQ_CuacgrTi';
+  const WEB_SETTING_ID = 'WSET_00001';
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-  const STORE_KEY = 'force_fitness_unisex_gym_enquiries_v6', OLD_KEY = 'force_fitness_unisex_gym_demo_v5_google_place';
   const cloneData = obj => JSON.parse(JSON.stringify(obj));
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Photos are embedded (cleaned, de-duplicated and enhanced). Keyed so every section uses the right picture.
@@ -1684,17 +1873,30 @@
       ['Can beginners join?','The sample programs include beginner-friendly options. Ask the gym team about an appropriate starting routine.'],
       ['Do you provide personal training?','This demo lists personal fitness guidance as a program. Confirm trainer availability and charges with the gym.'],
       ['What should I bring?','Comfortable sportswear, suitable shoes and drinking water are a good starting point. Ask the gym about any additional requirements.'],
-      ['How can I book a visit?','Use the enquiry form on this page. Your demo enquiry will be saved in this browser only.']
-    ], enquiries:[]
+      ['How can I book a visit?','Use the enquiry form on this page. Your enquiry is saved securely to our system.']
+    ],
+    heroBadge:'🔥 Welcome to Force Fitness Unisex Gym',
+    heroHeadline:'Train Hard. Stay Strong. Live Better.',
+    heroCtaLabel:'Join Now →',
+    heroCtaUrl:'#plans',
+    latitude:'21.2097',
+    longitude:'79.0918',
+    googlePlaceId:'ChIJyXVYUR7B1DsRPND1Jk1GP8I',
+    googleMapsUrl:'',
+    showAnnouncement:false,
+    announcementText:'',
+    offerBannerText:'',
+    sectionAnnouncements:[],
+    sectionOffers:[],
+    isMaintenance:false,
+    gymTimingsText:'6:00 AM – 11:00 AM • 5:00 PM – 10:00 PM',
+    sundayHoursText:'Closed'
   };
-  function readData(){
-    const d=cloneData(defaultData);
-    try { const raw=localStorage.getItem(STORE_KEY)||localStorage.getItem(OLD_KEY); if(raw){const p=JSON.parse(raw); if(Array.isArray(p.enquiries)) d.enquiries=p.enquiries;} }
-    catch(e){console.warn('Local storage read failed:',e);}
-    return d;
-  }
-  let data=readData();
-  function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify({enquiries:data.enquiries||[]}));return true;}catch(e){console.warn('Local storage save failed:',e);return false;}}
+  let data=cloneData(defaultData);
+  let announceDismissed=false;
+  let lastBannerMsg='';
+  let lastAppliedMapSrc='';
+  let lastVideoKey='';
   const photo=(key,alt='Force Fitness gym image',custom='',eager=false)=>{
     const k=IMG[key]?key:'couple', src=(custom&&String(custom).trim())||IMG[k];
     return `<img src="${esc(src)}" data-fb="${k}" alt="${esc(alt)}" style="object-position:${IMG_POS[k]||'center'}" loading="${eager?'eager':'lazy'}" decoding="async">`;
@@ -1706,40 +1908,126 @@
     const phone=String(data.phone||'').trim(), wa=String(data.whatsapp||'').replace(/\D/g,''), email=String(data.email||'').trim(), address=String(data.address||'');
     const setLink=(id,href,label)=>{const el=$(id);if(el){el.href=href||'#';if(label)el.textContent=label;el.style.opacity=href?'1':'.65';}};
     if(phone){setLink('#contactPhone','tel:'+phone,phone);setLink('#callBtn','tel:'+phone,'📞 Call Now');setLink('#mobileCall','tel:'+phone,'📞 Call Now');setLink('#footerPhone','tel:'+phone,phone);}else{['#contactPhone','#footerPhone'].forEach(id=>setText(id,'Phone number not added'));['#callBtn','#mobileCall'].forEach(id=>{const e=$(id);e.href='#contact';e.textContent='📞 Contact Gym';});}
-    if(wa){const href='https://wa.me/'+wa+'?text='+encodeURIComponent('Hello, I would like to know more about Force Fitness Unisex Gym.');setLink('#contactWhatsapp',href,'Chat on WhatsApp');setLink('#waBtn',href,'💬 WhatsApp');setLink('#mobileWa',href,'💬 WhatsApp');setLink('#footerWa',href,'WhatsApp');}else{setText('#contactWhatsapp','WhatsApp number not added');['#waBtn','#mobileWa','#footerWa'].forEach(id=>{const e=$(id);e.href='#contact';});}
+    if(wa){const href='https://wa.me/'+wa+'?text='+encodeURIComponent('Hello, I would like to know more about Force Fitness Unisex Gym.');setLink('#contactWhatsapp',href,'Chat on WhatsApp');setLink('#waBtn',href,'💬 WhatsApp');setLink('#mobileWa',href,'💬 WhatsApp');setLink('#footerWa',href,'WhatsApp');setLink('#waFloat',href);}else{setText('#contactWhatsapp','WhatsApp number not added');['#waBtn','#mobileWa','#footerWa','#waFloat'].forEach(id=>{const e=$(id);if(e)e.href='#contact';});}
     if(email){setLink('#contactEmail','mailto:'+email,email);setLink('#footerEmail','mailto:'+email,email);}else{setText('#contactEmail','Email not added');setText('#footerEmail','Email not added');}
-    setText('#contactAddress',address);setText('#locationAddress',address);
+    setText('#contactAddress',address);setText('#locationAddress',address);setText('#footerAddressLink',address);
+    setText('#locationSub',`Visit ${data.brand||'Force Fitness Unisex Gym'} at ${address||'Nagpur'}.`);
     const map=$('#mapEmbed');
-    const lat=21.2097, lng=79.0918;
-    const placeId='ChIJyXVYUR7B1DsRPND1Jk1GP8I';
-    const placeName='Force Fitness, Shivgiri Chowk, Koradi Road, Om Nagar, Shambhu Nagar, Nagpur';
+    const lat=String(data.latitude||'21.2097').trim()||'21.2097';
+    const lng=String(data.longitude||'79.0918').trim()||'79.0918';
+    const placeId=String(data.googlePlaceId||'ChIJyXVYUR7B1DsRPND1Jk1GP8I').trim();
+    const customMapsUrl=String(data.googleMapsUrl||'').trim();
+    const placeName=(data.brand||'Force Fitness')+', '+address;
     const mapQuery=encodeURIComponent(placeName);
     const coords=encodeURIComponent(lat+','+lng);
-    // Google Maps embed uses the gym's matched Google Place ID and supplied coordinates as the map centre.
-    map.innerHTML=`<iframe src="https://maps.google.com/maps?q=place_id:${placeId}&ll=${coords}&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Force Fitness Unisex Gym Google Maps place and location" allowfullscreen></iframe>`;
-    const directions=$('#directionsBtn'); if(directions) directions.href='https://www.google.com/maps/dir/?api=1&destination='+mapQuery+'&destination_place_id='+placeId;
-    const photos=$('#googlePhotosBtn'); if(photos) photos.href='https://www.google.com/maps/place/?q=place_id:'+placeId;
+    const embedSrc=placeId
+      ? `https://maps.google.com/maps?q=place_id:${encodeURIComponent(placeId)}&ll=${coords}&z=17&output=embed`
+      : `https://maps.google.com/maps?q=${coords}&z=17&output=embed`;
+    if(map&&lastAppliedMapSrc!==embedSrc){
+      lastAppliedMapSrc=embedSrc;
+      map.innerHTML=`<iframe src="${esc(embedSrc)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${esc(data.brand||'Force Fitness Unisex Gym')} Google Maps place and location" allowfullscreen></iframe>`;
+    }
+    const directions=$('#directionsBtn');
+    if(directions) directions.href=placeId
+      ? ('https://www.google.com/maps/dir/?api=1&destination='+mapQuery+'&destination_place_id='+encodeURIComponent(placeId))
+      : ('https://www.google.com/maps/dir/?api=1&destination='+coords);
+    const photos=$('#googlePhotosBtn');
+    if(photos) photos.href=customMapsUrl || (placeId ? ('https://www.google.com/maps/place/?q=place_id:'+encodeURIComponent(placeId)) : ('https://www.google.com/maps/search/?api=1&query='+coords));
+  }
+  function formatHeadlineHtml(text){
+    const raw=String(text||'').trim();
+    if(!raw) return 'Train Hard.<br><span class="accent">Stay Strong.</span><br>Live Better.';
+    if(raw.includes('\n')){
+      const lines=raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      return lines.map((ln,idx)=>idx===Math.floor(lines.length/2)?`<span class="accent">${esc(ln)}</span>`:esc(ln)).join('<br>');
+    }
+    const parts=raw.split(/(?<=\.)\s+/).map(s=>s.trim()).filter(Boolean);
+    if(parts.length>=2){
+      const mid=Math.min(1,parts.length-1);
+      return parts.map((p,idx)=>idx===mid?`<span class="accent">${esc(p)}</span>`:esc(p)).join('<br>');
+    }
+    return esc(raw);
+  }
+  function galleryMeta(item,i){
+    if(item && typeof item==='object'){
+      const key=item.key||'gym';
+      const cap=item.caption||CAPTIONS[key]||'Gym photo';
+      const custom=item.imageUrl||(CONFIG.galleryImages||[])[i]||'';
+      return {key,cap,custom};
+    }
+    const key=String(item||'gym');
+    return {key,cap:CAPTIONS[key]||'Gym photo',custom:(CONFIG.galleryImages||[])[i]||''};
+  }
+  function renderAnnounce(){
+    const bar=$('#announce');if(!bar)return;
+    const textParts=[];
+    const pushUnique=val=>{
+      const v=String(val||'').trim();
+      if(v && !textParts.includes(v)) textParts.push(v);
+    };
+    if(data.isMaintenance){
+      pushUnique('Maintenance Notice: Website update in progress');
+    }
+    if(data.showAnnouncement){
+      pushUnique(data.announcementText);
+      pushUnique(data.offerBannerText);
+    }
+    (data.sectionAnnouncements||[]).forEach(pushUnique);
+    (data.sectionOffers||[]).forEach(pushUnique);
+    if(!textParts.length && CONFIG.announcement){
+      pushUnique(CONFIG.announcement);
+    }
+    const bannerMsg=textParts.join(' • ');
+    if(bannerMsg!==lastBannerMsg){
+      lastBannerMsg=bannerMsg;
+      announceDismissed=false;
+    }
+    if(!bannerMsg || announceDismissed){
+      bar.hidden=true;
+      return;
+    }
+    setText('#announceText',bannerMsg);
+    bar.hidden=false;
   }
   function render(){
-    document.title=data.brand+' – Train Strong. Live Better.';
-    setText('#heroIntro',data.intro);setText('#aboutSub','A motivating unisex workout environment for women and men at different fitness levels.');setText('#aboutText',data.about);setText('#footerTagline',data.tagline);
-    $('#heroMedia').innerHTML=photo('couple','Man and woman training with dumbbells at Force Fitness',CONFIG.heroImage,true);$('#aboutMedia').innerHTML=photo('gym','Force Fitness gym floor with racks and benches',CONFIG.aboutImage);
+    document.title=data.brand+' – '+(data.tagline||'Train Strong. Live Better.');
+    const bn=$('#brandName');
+    if(bn){
+      const rawBrand=String(data.brand||'Force Fitness Unisex Gym').trim();
+      const shortBrand=rawBrand.replace(/\s+Unisex\s+Gym$/i,'').trim()||rawBrand;
+      bn.innerHTML=`${esc(shortBrand)}<small>${/unisex\s+gym/i.test(rawBrand)?'UNISEX GYM':'FITNESS STUDIO'}</small>`;
+    }
+    setText('#heroBadge',data.heroBadge||'🔥 Welcome to Force Fitness Unisex Gym');
+    const hl=$('#heroHeadline'); if(hl) hl.innerHTML=formatHeadlineHtml(data.heroHeadline);
+    setText('#heroIntro',data.intro);
+    const hCta=$('#heroPrimaryCta');
+    if(hCta){
+      hCta.textContent=data.heroCtaLabel||'Join Now →';
+      hCta.href=data.heroCtaUrl||'#plans';
+    }
+    setText('#aboutSub',data.tagline||'A motivating unisex workout environment for women and men at different fitness levels.');
+    setText('#aboutText',data.about);
+    setText('#footerTagline',data.tagline);
+    setText('#footerBrand',data.brand);
+    setText('#hoursSubtitle',`Monday to Saturday: ${data.gymTimingsText||'6:00 AM – 11:00 AM • 5:00 PM – 10:00 PM'}. Sunday: ${data.sundayHoursText||'Closed'}.`);
+    $('#heroMedia').innerHTML=photo('couple','Man and woman training with dumbbells at Force Fitness',CONFIG.heroImage,true);
+    $('#aboutMedia').innerHTML=photo('gym','Force Fitness gym floor with racks and benches',CONFIG.aboutImage);
     $('#aboutPills').innerHTML=(data.highlights||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
-    $('#facilitiesGrid').innerHTML=data.facilities.map((x,i)=>`<article class="card image-card"><div class="card-photo">${photo(x.image,x.name)}</div><div class="card-copy"><div class="icon">${esc(x.icon)}</div><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p></div></article>`).join('');
-    $('#programsGrid').innerHTML=data.programs.map(x=>`<article class="card image-card"><div class="card-photo">${photo(x.image,x.name)}</div><div class="card-copy"><div class="icon">🎯</div><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><p style="margin-top:12px;color:#ff6873;font-weight:700">${esc(x.level)}</p></div></article>`).join('');
-    $('#plansGrid').innerHTML=data.plans.map(x=>`<article class="card price-card">${x.popular?'<span class="badge-offer">Popular Demo Plan</span>':''}<div class="icon">🏆</div><h3>${esc(x.name)}</h3><div class="price">${esc(x.price)}</div><div class="duration">${esc(x.duration)}</div>${planPerMonth(x)}<ul>${x.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a href="#contact" data-plan="${esc(x.name)}" class="btn ${x.popular?'btn-primary':'btn-ghost'}" style="width:100%">Enquire Now</a></article>`).join('');
-    $('#trainersGrid').innerHTML=data.trainers.map((x,i)=>`<article class="card trainer-card"><div class="photo">${photo(x.image,'Sample trainer portrait — '+x.role,(CONFIG.trainerImages||[])[i])}</div><div class="body"><h3>${esc(x.name)}</h3><p style="color:#ff6873;font-weight:700;margin:6px 0">${esc(x.role)}</p><p>${esc(x.bio)}</p></div></article>`).join('');
-    $('#galleryGrid').innerHTML=data.gallery.map((key,i)=>`<div class="gallery-item" data-index="${i}" tabindex="0" role="button" aria-label="Open photo: ${esc(CAPTIONS[key]||'Gym photo')}">${photo(key,(CAPTIONS[key]||'Gym photo')+' — Force Fitness',(CONFIG.galleryImages||[])[i])}<span class="gallery-caption">${esc(CAPTIONS[key]||'')}</span></div>`).join('');
+    $('#facilitiesGrid').innerHTML=data.facilities.map(x=>`<article class="card image-card"><div class="card-photo">${photo(x.image||'gymL',x.name,x.imageUrl||'')}</div><div class="card-copy"><div class="icon">${esc(x.icon||'🏋️')}</div><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p></div></article>`).join('');
+    $('#programsGrid').innerHTML=data.programs.map(x=>`<article class="card image-card"><div class="card-photo">${photo(x.image||'gymR',x.name,x.imageUrl||'')}</div><div class="card-copy"><div class="icon">${esc(x.icon||'🎯')}</div><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><p style="margin-top:12px;color:#ff6873;font-weight:700">${esc(x.level)}</p></div></article>`).join('');
+    $('#plansGrid').innerHTML=data.plans.map(x=>`<article class="card price-card">${x.popular?`<span class="badge-offer">${esc(x.badgeText||'Popular Plan')}</span>`:''}<div class="icon">${esc(x.icon||'🏆')}</div><h3>${esc(x.name)}</h3><div class="price">${esc(x.price)}</div><div class="duration">${esc(x.duration)}</div>${planPerMonth(x)}<ul>${(x.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a href="${esc(x.ctaUrl||'#contact')}" data-plan="${esc(x.name)}" class="btn ${x.popular?'btn-primary':'btn-ghost'}" style="width:100%">${esc(x.ctaLabel||'Enquire Now')}</a></article>`).join('');
+    $('#trainersGrid').innerHTML=data.trainers.map((x,i)=>`<article class="card trainer-card"><div class="photo">${photo(x.image||'t_strength','Trainer portrait — '+x.role,x.imageUrl||(CONFIG.trainerImages||[])[i]||'')}</div><div class="body"><h3>${esc(x.name)}</h3><p style="color:#ff6873;font-weight:700;margin:6px 0">${esc(x.role)}</p><p>${esc(x.bio)}</p></div></article>`).join('');
+    $('#galleryGrid').innerHTML=data.gallery.map((item,i)=>{const g=galleryMeta(item,i);return `<div class="gallery-item" data-index="${i}" tabindex="0" role="button" aria-label="Open photo: ${esc(g.cap)}">${photo(g.key,g.cap+' — Force Fitness',g.custom)}<span class="gallery-caption">${esc(g.cap)}</span></div>`;}).join('');
     $$('.gallery-item').forEach(el=>{const open=()=>showLightbox(Number(el.dataset.index));el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
     $('#rulesList').innerHTML=data.rules.map((r,i)=>`<div class="rule"><div class="num">${i+1}</div><p>${esc(r)}</p></div>`).join('');
     $('#hoursCard').innerHTML=data.hours.map(row=>`<div class="hours-row" data-day="${esc(row[0])}"><span class="day">${esc(row[0])}</span><span class="time">${esc(row[1])}${row[2]?`<br>${esc(row[2])}`:''}</span></div>`).join('');
     $('#faqList').innerHTML=data.faqs.map((f,i)=>`<details class="faq-item" ${i===0?'open':''}><summary>${esc(f[0])}</summary><div class="answer">${esc(f[1])}</div></details>`).join('');
-    setContact();fillPlans();setText('#statTrainers',data.trainers.length);setText('#statPrograms',data.programs.length);setText('#statPlans',data.plans.length);setText('#year',new Date().getFullYear());
+    setContact();fillPlans();renderAnnounce();setText('#statTrainers',data.trainers.length);setText('#statPrograms',data.programs.length);setText('#statPlans',data.plans.length);setText('#year',new Date().getFullYear());
   }
   let lbIndex=0;
-  function showLightbox(i){const g=data.gallery,n=g.length;lbIndex=((i%n)+n)%n;const key=g[lbIndex],cap=CAPTIONS[key]||'Gym photo';
-    $('#lightboxBody').innerHTML=photo(key,cap+' — Force Fitness',(CONFIG.galleryImages||[])[lbIndex],true);
-    $('#lbCap').innerHTML=`<b>${esc(cap)}</b> · ${lbIndex+1} / ${n}`;
+  function showLightbox(i){const g=data.gallery,n=g.length;if(!n)return;lbIndex=((i%n)+n)%n;const gm=galleryMeta(g[lbIndex],lbIndex);
+    $('#lightboxBody').innerHTML=photo(gm.key,gm.cap+' — Force Fitness',gm.custom,true);
+    $('#lbCap').innerHTML=`<b>${esc(gm.cap)}</b> · ${lbIndex+1} / ${n}`;
     $('#lightbox').classList.add('open');document.body.style.overflow='hidden';}
   function closeLightbox(){$('#lightbox').classList.remove('open');$('#lightboxBody').innerHTML='';document.body.style.overflow='';}
   const lbStep=d=>{if($('#lightbox').classList.contains('open'))showLightbox(lbIndex+d);};
@@ -1782,7 +2070,7 @@
   const hamburger=$('#hamburger'),mobileMenu=$('#mobileMenu');hamburger.addEventListener('click',()=>{const open=mobileMenu.classList.toggle('open');hamburger.setAttribute('aria-expanded',String(open));});$$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.classList.remove('open');hamburger.setAttribute('aria-expanded','false');}));
   const toTop=$('#toTop');window.addEventListener('scroll',()=>toTop.classList.toggle('show',window.scrollY>600),{passive:true});toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
   // Make the storage mode visible to the tester.
-  const note=document.createElement('div');note.className='demo-note';note.textContent='Online enquiries • Member login available';const aboutHead=$('#about .section-head');if(aboutHead)aboutHead.appendChild(note);
+  const note=document.createElement('div');note.className='demo-note';note.textContent='Live Supabase Sync • Member login available';const aboutHead=$('#about .section-head');if(aboutHead)aboutHead.appendChild(note);
   // BMI calculator runs locally and does not save or upload entered measurements.
   const bmiButton=$('#bmiCalculate');
   if(bmiButton){bmiButton.addEventListener('click',()=>{
@@ -1835,26 +2123,33 @@
   }
 
   // ---------- Video: lazy load, play button, YouTube option, photo-slideshow fallback ----------
-  (function initVideo(){
-    const stage=$('#videoStage'),video=$('#gymVideo'),btn=$('#videoPlay'),fb=$('#videoFallback');if(!stage||!video)return;
-    const showFallback=msg=>{if(stage.classList.contains('fallback'))return;stage.classList.add('fallback');
-      fb.innerHTML=['couple','gym','treadmill','rope','back'].map((k,i)=>`<img src="${IMG[k]}" alt="" style="animation-delay:${i*4}s">`).join('')+`<span class="fb-msg">${esc(msg||'Video preview unavailable — showing photos')}</span>`;};
+  function initVideo(forceReset){
+    const videoKey=[CONFIG.youtubeId||'',CONFIG.videoSrc||'',CONFIG.videoPoster||''].join('|');
+    if(!forceReset && lastVideoKey===videoKey) return;
+    lastVideoKey=videoKey;
+    const stage=$('#videoStage');if(!stage)return;
+    stage.classList.remove('fallback','playing');
     if(CONFIG.youtubeId){
       stage.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.youtubeId)}?rel=0" title="Force Fitness video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-      const n=$('#videoNote');if(n)n.textContent="Official Force Fitness video.";return;}
+      const n=$('#videoNote');if(n)n.textContent="Official Force Fitness video.";return;
+    }
+    stage.innerHTML=`<video id="gymVideo" playsinline loop preload="none" controls aria-label="Gym workout preview video"></video><button class="video-play" id="videoPlay" type="button" aria-label="Play video">▶</button><div class="video-fallback" id="videoFallback" aria-label="Photo slideshow"></div>`;
+    const video=$('#gymVideo'),btn=$('#videoPlay'),fb=$('#videoFallback');if(!video||!btn||!fb)return;
+    const showFallback=msg=>{if(stage.classList.contains('fallback'))return;stage.classList.add('fallback');
+      fb.innerHTML=['couple','gym','treadmill','rope','back'].map((k,i)=>`<img src="${IMG[k]}" alt="" style="animation-delay:${i*4}s">`).join('')+`<span class="fb-msg">${esc(msg||'Video preview unavailable — showing photos')}</span>`;};
     video.poster=CONFIG.videoPoster||IMG.couple;
     const pimg=new Image();pimg.onerror=()=>{video.poster=IMG.couple;};pimg.src=video.poster;
-    let loaded=false;const load=()=>{if(loaded)return;loaded=true;const src=document.createElement('source');src.src=CONFIG.videoSrc;src.type='video/mp4';
+    let loaded=false;const load=()=>{if(loaded)return;loaded=true;if(!CONFIG.videoSrc){showFallback();return;}const src=document.createElement('source');src.src=CONFIG.videoSrc;src.type='video/mp4';
       src.addEventListener('error',()=>showFallback());video.appendChild(src);video.preload='metadata';video.load();};
     if('IntersectionObserver' in window){new IntersectionObserver((en,ob)=>{if(en.some(x=>x.isIntersecting)){load();ob.disconnect();}},{rootMargin:'400px'}).observe(stage);}else load();
     video.addEventListener('error',()=>showFallback());
     btn.addEventListener('click',()=>{load();video.muted=false;const p=video.play();if(p&&p.catch)p.catch(()=>showFallback());});
     video.addEventListener('play',()=>stage.classList.add('playing'));
     video.addEventListener('pause',()=>{if(video.currentTime===0||video.ended)stage.classList.remove('playing');});
-    // pause when scrolled away
     if('IntersectionObserver' in window){new IntersectionObserver(en=>{en.forEach(x=>{if(!x.isIntersecting&&!video.paused)video.pause();});},{threshold:.15}).observe(stage);}
     setTimeout(()=>{if(loaded&&video.readyState===0&&video.networkState===3)showFallback();},9000);
-  })();
+  }
+  initVideo(true);
 
   // ---------- Progress bar + active nav link ----------
   (function initScroll(){
@@ -1885,11 +2180,9 @@
     return `<div class="permonth">≈ ${inr(per)}/month${save>0?`<b>Save ${save}%</b>`:''}</div>`;
   }
 
-  // Announcement bar (set CONFIG.announcement to show it)
-  (function(){const bar=$('#announce');if(!bar||!CONFIG.announcement)return;
-    try{if(sessionStorage.getItem('ff_announce_closed')==='1')return;}catch(e){}
-    $('#announceText').textContent=CONFIG.announcement;bar.hidden=false;
-    $('#announceClose').addEventListener('click',()=>{bar.hidden=true;try{sessionStorage.setItem('ff_announce_closed','1');}catch(e){}});})();
+  // Announcement bar (live from Supabase web_settings; dismiss state stays in memory only)
+  (function(){const bar=$('#announce'),btn=$('#announceClose');if(!bar||!btn)return;
+    btn.addEventListener('click',()=>{announceDismissed=true;bar.hidden=true;});})();
 
   // Tabs
   $$('.tabs [role="tab"]').forEach(t=>t.addEventListener('click',()=>{
@@ -1969,7 +2262,7 @@
     sel.innerHTML=opts.length?opts.map(t=>`<option value="${fmtMin(t)}">${fmtMin(t)}</option>`).join(''):`<option value="">${sl.length?'No slots left today':'Gym is closed on '+dayName}</option>`;
   }
   visDate.addEventListener('change',fillSlots);
-  $('#visitForm').addEventListener('submit',e=>{
+  $('#visitForm').addEventListener('submit', async e => {
     e.preventDefault();
     const name=$('#visName').value.trim(),phone=$('#visPhone').value.trim(),type=$('#visType').value,date=visDate.value,time=$('#visTime').value,msg=$('#visMsg');
     $$('#visitForm .field').forEach(f=>f.classList.remove('invalid'));let bad=false;
@@ -1981,15 +2274,38 @@
     const [y,m,d]=date.split('-').map(Number),nice=new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
     const wa=String(data.whatsapp||'').replace(/\D/g,'');
     const text=`Hello Force Fitness Unisex Gym,\nI would like to book: ${type}\nDate: ${nice}\nTime: ${time}\nName: ${name}\nPhone: ${phone}`;
-    data.enquiries=data.enquiries||[];data.enquiries.unshift({id:'VIS-'+Date.now(),name,phone,message:`${type} on ${date} at ${time}`,createdAt:new Date().toISOString(),status:'New'});saveData();
-    window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(text),'_blank','noopener');
-    msg.className='form-msg ok';msg.textContent='✓ WhatsApp opened with your visit request. Press send to confirm with the gym.';
+    const waUrl='https://wa.me/'+wa+'?text='+encodeURIComponent(text);
+    const btn=e.target.querySelector('button[type="submit"]');
+    btn.disabled=true;
+    // Open the WhatsApp tab right away (before the database call) so the browser does not block it
+    const waTab=window.open('about:blank','_blank');
+    msg.className='form-msg';msg.textContent='Saving your visit request…';
+    // Save to the inquiries table (same table as the enquiry form)
+    const res = window.ffSaveInquiry
+      ? await window.ffSaveInquiry({ name, phone, plan: null, message: `Free visit request: ${type} on ${nice} at ${time}` })
+      : { ok:false, message:'Online save abhi available nahi hai.' };
+    btn.disabled=false;
+    if(waTab){ waTab.location.href=waUrl; }
+    if(res.ok){
+      msg.className='form-msg ok';
+      msg.textContent='✓ Visit request saved. WhatsApp khul gaya hai, message send karke confirm karein.';
+      e.target.reset();
+    }else{
+      msg.className='form-msg fail';
+      msg.textContent='WhatsApp '+(waTab?'khul gaya hai':'ke liye popup allow karein')+', lekin request save nahi ho paayi: '+res.message;
+    }
+    if(!waTab){
+      const a=document.createElement('a');a.href=waUrl;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp kholne ke liye yahan tap karein';
+      msg.appendChild(document.createElement('br'));msg.appendChild(a);
+    }
   });
 
   // Save contact (vCard) + Share
   $('#saveContact').addEventListener('click',()=>{
     const tel=String(data.phone||'').replace(/\s/g,'');
-    const vcf=['BEGIN:VCARD','VERSION:3.0','FN:Force Fitness Unisex Gym','ORG:Force Fitness Unisex Gym','TEL;TYPE=WORK,VOICE:'+tel,'ADR;TYPE=WORK:;;Shivgiri Chowk\\, Koradi Road\\, Om Nagar\\, Shambhu Nagar;Nagpur;Maharashtra;440014;India','END:VCARD'].join('\r\n');
+    const safeBrand=String(data.brand||'Force Fitness Unisex Gym').replace(/[\r\n]+/g,' ');
+    const safeAddr=String(data.address||'Nagpur, Maharashtra').replace(/[\r\n]+/g,' ').replace(/,/g,'\\,');
+    const vcf=['BEGIN:VCARD','VERSION:3.0','FN:'+safeBrand,'ORG:'+safeBrand,'TEL;TYPE=WORK,VOICE:'+tel,'ADR;TYPE=WORK:;;'+safeAddr+';;;;','END:VCARD'].join('\r\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([vcf],{type:'text/vcard'}));a.download='Force-Fitness-Gym.vcf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
     toast('Contact file downloaded');
   });
@@ -2004,8 +2320,201 @@
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     ['statTrainers','statPrograms','statPlans'].forEach(id=>{const el=$('#'+id),t=+el.textContent;if(!t)return;let n=0;el.textContent='0';const step=()=>{n++;el.textContent=n;if(n<t)setTimeout(step,140);};setTimeout(step,250);});
   }
-  render();saveData();paintStatus();setInterval(paintStatus,60000);initReveal();fillSlots();countUp();
-  window.ForceFitnessDemo={getData:()=>JSON.parse(JSON.stringify(data)),saveData,reset:()=>{localStorage.removeItem(STORE_KEY);data=cloneData(defaultData);saveData();render();},getEnquiries:()=>JSON.parse(JSON.stringify(data.enquiries||[]))};
+  function applySupabasePayload(settingsRow, sectionRows){
+    if(settingsRow){
+      const s=settingsRow;
+      if(s.site_title) data.brand=s.site_title;
+      if(s.hero_badge!=null && String(s.hero_badge).trim()) data.heroBadge=s.hero_badge;
+      if(s.hero_headline!=null && String(s.hero_headline).trim()) data.heroHeadline=s.hero_headline;
+      if(s.tagline!=null && String(s.tagline).trim()) data.tagline=s.tagline;
+      if(s.hero_intro!=null && String(s.hero_intro).trim()) data.intro=s.hero_intro;
+      if(s.about_text!=null && String(s.about_text).trim()) data.about=s.about_text;
+      if(s.about_highlights!=null && String(s.about_highlights).trim()){
+        const hl=String(s.about_highlights).split(/[,|\r\n]+/).map(x=>x.trim()).filter(Boolean);
+        if(hl.length) data.highlights=hl;
+      }
+      if(s.hero_image_url!=null) CONFIG.heroImage=String(s.hero_image_url).trim();
+      if(s.about_image_url!=null) CONFIG.aboutImage=String(s.about_image_url).trim();
+      const morn=String(s.morning_hours||'').trim()||'6:00 AM – 11:00 AM';
+      const eve=String(s.evening_hours||'').trim()||'5:00 PM – 10:00 PM';
+      const sun=String(s.sunday_hours||'').trim()||'Closed';
+      data.gymTimingsText=String(s.gym_timings||'').trim()||(morn+' • '+eve);
+      data.sundayHoursText=sun;
+      data.hours=[
+        ['Monday',morn,eve],['Tuesday',morn,eve],['Wednesday',morn,eve],
+        ['Thursday',morn,eve],['Friday',morn,eve],['Saturday',morn,eve],
+        ['Sunday',sun,'']
+      ];
+      if(s.contact_phone!=null) data.phone=String(s.contact_phone).trim();
+      if(s.whatsapp_number!=null) data.whatsapp=String(s.whatsapp_number).replace(/\D/g,'');
+      if(s.contact_email!=null) data.email=String(s.contact_email).trim();
+      if(s.address!=null && String(s.address).trim()) data.address=String(s.address).trim();
+      if(s.latitude!=null && String(s.latitude).trim()) data.latitude=String(s.latitude).trim();
+      if(s.longitude!=null && String(s.longitude).trim()) data.longitude=String(s.longitude).trim();
+      if(s.google_place_id!=null) data.googlePlaceId=String(s.google_place_id).trim();
+      if(s.google_maps_url!=null) data.googleMapsUrl=String(s.google_maps_url).trim();
+      if(s.youtube_id!=null) CONFIG.youtubeId=String(s.youtube_id).trim();
+      if(s.video_src!=null && String(s.video_src).trim()) CONFIG.videoSrc=String(s.video_src).trim();
+      if(s.video_poster!=null && String(s.video_poster).trim()) CONFIG.videoPoster=String(s.video_poster).trim();
+      data.showAnnouncement=!!s.show_announcement;
+      data.announcementText=String(s.announcement_text||'').trim();
+      data.offerBannerText=String(s.offer_banner_text||'').trim();
+      data.isMaintenance=!!s.is_maintenance;
+      if(!window.__ffUserToggledTheme && window.__ffApplyTheme && (s.default_theme==='light'||s.default_theme==='dark')){
+        window.__ffApplyTheme(s.default_theme,true);
+      }
+      if(!window.__ffUserToggledLang && window.__ffApplyLang && (s.default_language==='hi'||s.default_language==='en')){
+        window.__ffApplyLang(s.default_language,true);
+      }
+    }
+    data.sectionAnnouncements=[];
+    data.sectionOffers=[];
+    data.heroCtaLabel=defaultData.heroCtaLabel;
+    data.heroCtaUrl=defaultData.heroCtaUrl;
+    if(Array.isArray(sectionRows)){
+      const byType={};
+      sectionRows.forEach(r=>{
+        if(r.is_active===false) return;
+        const t=String(r.section_type||'').toLowerCase().trim();
+        if(!byType[t]) byType[t]=[];
+        byType[t].push(r);
+      });
+      if(byType.hero && byType.hero.length){
+        const h=byType.hero[0];
+        if(String(h.badge_text||'').trim()) data.heroBadge=String(h.badge_text).trim();
+        if(String(h.title||'').trim()) data.heroHeadline=String(h.title).trim();
+        const heroBody=String(h.body||h.subtitle||'').trim();
+        if(heroBody) data.intro=heroBody;
+        if(String(h.image_url||'').trim()) CONFIG.heroImage=String(h.image_url).trim();
+        if(String(h.cta_label||'').trim()) data.heroCtaLabel=String(h.cta_label).trim();
+        if(String(h.cta_url||'').trim()) data.heroCtaUrl=String(h.cta_url).trim();
+      }
+      if(byType.announcement && byType.announcement.length){
+        data.sectionAnnouncements=byType.announcement.map(r=>
+          [r.badge_text,r.title,r.subtitle,r.body].map(v=>String(v||'').trim()).filter(Boolean).join(' — ')
+        ).filter(Boolean);
+      }
+      if(byType.offer && byType.offer.length){
+        data.sectionOffers=byType.offer.map(r=>
+          [r.badge_text,r.title,r.subtitle,r.price_text].map(v=>String(v||'').trim()).filter(Boolean).join(' — ')
+        ).filter(Boolean);
+      }
+      if(byType.facility && byType.facility.length){
+        data.facilities=byType.facility.map(r=>({
+          name:r.title||'Facility',
+          desc:r.body||r.subtitle||'',
+          icon:r.icon_text||'🏋️',
+          image:'gymL',
+          imageUrl:String(r.image_url||'').trim()
+        }));
+      }else{
+        data.facilities=cloneData(defaultData.facilities);
+      }
+      if(byType.program && byType.program.length){
+        data.programs=byType.program.map(r=>({
+          name:r.title||'Program',
+          desc:r.body||r.subtitle||'',
+          level:r.duration_text||r.subtitle||'All Levels',
+          icon:r.icon_text||'🎯',
+          image:'gymR',
+          imageUrl:String(r.image_url||'').trim()
+        }));
+      }else{
+        data.programs=cloneData(defaultData.programs);
+      }
+      if(byType.plan && byType.plan.length){
+        data.plans=byType.plan.map(r=>{
+          const feats=String(r.body||'').split(/\||\r?\n/).map(x=>x.trim()).filter(Boolean);
+          return {
+            name:r.title||'Plan',
+            price:r.price_text||r.subtitle||'₹999',
+            duration:r.duration_text||'1 Month',
+            popular:!!String(r.badge_text||'').trim(),
+            badgeText:String(r.badge_text||'').trim()||'Popular Plan',
+            icon:r.icon_text||'🏆',
+            ctaLabel:r.cta_label||'Enquire Now',
+            ctaUrl:r.cta_url||'#contact',
+            features:feats.length?feats:['Gym floor access','Trainer support']
+          };
+        });
+      }else{
+        data.plans=cloneData(defaultData.plans);
+      }
+      if(byType.trainer && byType.trainer.length){
+        const fallbackKeys=['t_strength','t_cardio','t_guide','t_wellness'];
+        data.trainers=byType.trainer.map((r,i)=>({
+          name:r.title||'Trainer',
+          role:r.duration_text||r.subtitle||'Fitness Coach',
+          initials:r.icon_text||String(r.title||'FF').slice(0,2).toUpperCase(),
+          image:fallbackKeys[i%fallbackKeys.length],
+          imageUrl:String(r.image_url||'').trim(),
+          bio:r.body||''
+        }));
+      }else{
+        data.trainers=cloneData(defaultData.trainers);
+      }
+      if(byType.gallery && byType.gallery.length){
+        data.gallery=byType.gallery.map(r=>({
+          key:'gym',
+          caption:r.title||r.subtitle||'Gym photo',
+          imageUrl:String(r.image_url||'').trim()
+        }));
+      }else{
+        data.gallery=cloneData(defaultData.gallery);
+      }
+      if(byType.rule && byType.rule.length){
+        data.rules=byType.rule.map(r=>{
+          const t=String(r.title||'').trim(), b=String(r.body||'').trim();
+          return (t && b && t!==b)?(t+': '+b):(b||t);
+        }).filter(Boolean);
+      }else{
+        data.rules=cloneData(defaultData.rules);
+      }
+      if(byType.faq && byType.faq.length){
+        data.faqs=byType.faq.map(r=>[r.title||'Question', r.body||r.subtitle||'']);
+      }else{
+        data.faqs=cloneData(defaultData.faqs);
+      }
+    }
+    render();
+    initVideo(false);
+    paintStatus();
+    fillSlots();
+    if(window.__ffReapplyLangIfNeeded) window.__ffReapplyLangIfNeeded();
+  }
+  async function syncWebFromSupabase(){
+    try{
+      const headers={'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Accept':'application/json'};
+      const [wsRes,secRes]=await Promise.all([
+        fetch(`${SUPABASE_URL}/rest/v1/web_settings?id=eq.${WEB_SETTING_ID}&select=*&limit=1`,{headers,cache:'no-store'}),
+        fetch(`${SUPABASE_URL}/rest/v1/web_sections?is_active=eq.true&select=*&order=sort_order.asc,updated_at.desc`,{headers,cache:'no-store'})
+      ]);
+      let settingsRow=null;
+      if(wsRes.ok){
+        const arr=await wsRes.json();
+        settingsRow=Array.isArray(arr)&&arr.length?arr[0]:null;
+      }
+      if(!settingsRow){
+        const anyWs=await fetch(`${SUPABASE_URL}/rest/v1/web_settings?select=*&limit=1`,{headers,cache:'no-store'});
+        if(anyWs.ok){const arr2=await anyWs.json();if(Array.isArray(arr2)&&arr2.length) settingsRow=arr2[0];}
+      }
+      let sectionRows=[];
+      if(secRes.ok){
+        const arr=await secRes.json();
+        if(Array.isArray(arr)) sectionRows=arr;
+      }
+      if(settingsRow || sectionRows.length){
+        applySupabasePayload(settingsRow, sectionRows);
+      }
+    }catch(err){
+      console.warn('Supabase live web sync skipped:', err&&err.message||err);
+    }
+  }
+  render();paintStatus();setInterval(paintStatus,60000);initReveal();fillSlots();countUp();
+  syncWebFromSupabase();
+  window.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible') syncWebFromSupabase();});
+  window.ffReloadWebContent=syncWebFromSupabase;
+  window.ForceFitnessDemo={getData:()=>cloneData(data),reload:syncWebFromSupabase};
 })();
 </script>
 
@@ -2122,9 +2631,10 @@
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const isHidden = () => page.classList.contains('d-none');
         let on = false, audioCtx = null, hum = null, dustColor = '#ffe7a3', raf = null, parts = [];
+        const memLampPrefs = Object.create(null);
         const store = {
-            get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
-            set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+            get(k) { return Object.prototype.hasOwnProperty.call(memLampPrefs, k) ? memLampPrefs[k] : null; },
+            set(k, v) { memLampPrefs[k] = String(v); }
         };
 
         /* ---------- Sound (Web Audio oscillator) ---------- */
@@ -2434,19 +2944,26 @@
   const NOT_ACTIVE = 'Your membership account is not activated yet. Please contact Force Fitness Point reception.';
   const BAD_LOGIN = 'Email ya password galat hai.';
   const NET_MSG = 'Network issue. Internet check karke dobara try karein.';
-  const EMAIL_KEY = 'ff_last_email';
   const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+  // In-memory auth storage adapter (keeps Member Login & Dashboard working with empty browser storage)
+  const memAuthMap = new Map();
+  const memAuthStorage = {
+    getItem(k) { return memAuthMap.has(k) ? memAuthMap.get(k) : null; },
+    setItem(k, v) { memAuthMap.set(k, String(v)); },
+    removeItem(k) { memAuthMap.delete(k); }
+  };
 
   const configured = !/^PASTE_/.test(FF_CONFIG.SUPABASE_URL) && !/^PASTE_/.test(FF_CONFIG.SUPABASE_ANON_KEY) && !!window.supabase;
   const sb = configured ? window.supabase.createClient(FF_CONFIG.SUPABASE_URL, FF_CONFIG.SUPABASE_ANON_KEY,
-    { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
+    { auth: { persistSession: true, storage: memAuthStorage, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
   window.ffSupabase = sb;
 
   /* ---------- Enquiry save: insert only (public visitors cannot read/update/delete) ---------- */
   window.ffSaveInquiry = async ({ name, phone, plan, message }) => {
     if (!sb) return { ok: false, message: SETUP_MSG };
     const c = FF_CONFIG.inquiryColumns;
-    const row = { [c.name]: name, [c.phone]: phone, [c.plan]: plan || null, [c.message]: message, [c.status]: 'New' };
+    const row = { [c.name]: name, [c.phone]: phone, [c.plan]: plan || null, [c.message]: message, [c.status]: 'New', inquiry_source: 'Website' };
     try {
       const { error } = await sb.from(FF_CONFIG.tables.inquiries).insert(row);
       if (error) { console.warn('Inquiry save failed:', error.message); return { ok: false, message: 'Enquiry save nahi ho paayi. Please thodi der baad try karein ya WhatsApp use karein.' }; }
@@ -2466,11 +2983,9 @@
   const brand = $('#brandLogo'), logoImg = $('#loginLogoImg');
   if (brand && logoImg) logoImg.src = brand.src;
 
-  // Remember me: only the email is stored, never the password
-  window.restoreRememberedLogin = function () {
-    try { const le = localStorage.getItem(EMAIL_KEY); if (le && !$('#username').value) { $('#username').value = le; $('#rememberMe').checked = true; } } catch (_) {}
-  };
-  function rememberEmail(email) { try { if ($('#rememberMe').checked) localStorage.setItem(EMAIL_KEY, email); else localStorage.removeItem(EMAIL_KEY); } catch (_) {} }
+  // Keep login selectors intact without persisting email in browser storage
+  window.restoreRememberedLogin = function () {};
+  function rememberEmail() {}
 
   function openLoginPage(msg) {
     page.classList.remove('d-none');
@@ -2715,8 +3230,290 @@
       if (event === 'SIGNED_OUT') updateMemberButtons(false);
     });
     sb.auth.getSession().then(({ data: { session } }) => updateMemberButtons(!!session)).catch(() => {});
+    try {
+      sb.channel('ff-web-live-sync')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'web_settings' }, () => { window.ffReloadWebContent && window.ffReloadWebContent(); })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'web_sections' }, () => { window.ffReloadWebContent && window.ffReloadWebContent(); })
+        .subscribe();
+    } catch (_) {}
   }
 })();
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+  const HI = {
+    'Enquire':'पूछताछ','About':'हमारे बारे में','Facilities':'सुविधाएं','Programs':'प्रोग्राम','Plans':'प्लान',
+    'Trainers':'ट्रेनर','Gallery':'गैलरी','Tools':'टूल्स','Contact':'संपर्क','Member Login':'मेंबर लॉगिन',
+    'Join Now':'अभी जुड़ें','Membership Plans':'मेंबरशिप प्लान','Smart Tools':'स्मार्ट टूल्स','Book a Visit':'विज़िट बुक करें',
+    'Timings':'समय','Location':'लोकेशन','FAQ':'सामान्य प्रश्न',
+    '🔥 Welcome to Force Fitness Unisex Gym':'🔥 Force Fitness Unisex Gym में आपका स्वागत है',
+    'Train Hard.':'कड़ी मेहनत करें।','Stay Strong.':'मज़बूत रहें।','Live Better.':'बेहतर जिएं।',
+    'Join Now →':'अभी जुड़ें →','▶ Watch Video':'▶ वीडियो देखें','Dedication':'समर्पण','About Us':'हमारे बारे में',
+    'More Than a Gym. A Lifestyle.':'सिर्फ़ जिम नहीं, एक जीवनशैली।','Everything You Need to Succeed':'सफलता के लिए सब कुछ',
+    'Why Train With Us':'हमारे साथ क्यों ट्रेन करें','Benefits of Fitness':'फिटनेस के फायदे',
+    'Strength & Fitness':'ताकत और फिटनेस','Cardiovascular Health':'हृदय स्वास्थ्य','Flexibility & Mobility':'लचीलापन और गतिशीलता',
+    'General Wellness':'सामान्य स्वास्थ्य','Healthy Lifestyle':'स्वस्थ जीवनशैली','Goal-Oriented':'लक्ष्य-आधारित',
+    'Training Programs':'ट्रेनिंग प्रोग्राम','Programs Built Around You':'आपके लिए बने प्रोग्राम',
+    'Flexible Membership Plans':'लचीले मेंबरशिप प्लान','Inside Force Fitness':'Force Fitness के अंदर','Watch the Workout':'वर्कआउट देखें',
+    'Our Team':'हमारी टीम','Meet Our Trainers':'हमारे ट्रेनर से मिलें','Gym Rules':'जिम के नियम',
+    'Fitness Tool':'फिटनेस टूल','Quick BMI Calculator':'BMI कैलकुलेटर','Height (cm)':'लंबाई (cm)','Weight (kg)':'वज़न (kg)',
+    'Calculate BMI':'BMI निकालें','Plan Your Fitness Journey':'अपनी फिटनेस यात्रा की योजना बनाएं','Calculate':'निकालें',
+    'Visit Us':'हमसे मिलें','Book a Free Visit':'फ्री विज़िट बुक करें','Your Name':'आपका नाम','Phone Number':'फ़ोन नंबर',
+    'Date':'तारीख','Time slot':'समय','Gym tour':'जिम टूर','Free trial session':'फ्री ट्रायल सेशन',
+    'Personal training consultation':'पर्सनल ट्रेनिंग परामर्श','Gym Opening Hours':'जिम का समय','Find Us':'हमें खोजें',
+    'Our Location':'हमारा पता','Address':'पता','Get Directions':'दिशा देखें','Contact Us':'हमसे संपर्क करें',
+    'Get in Touch':'संपर्क में रहें','Call Us':'कॉल करें','WhatsApp':'व्हाट्सऐप','Email':'ईमेल','📞 Call Now':'📞 अभी कॉल करें',
+    '💬 WhatsApp':'💬 व्हाट्सऐप','📇 Save Contact':'📇 कॉन्टैक्ट सेव करें','🔗 Share':'🔗 शेयर करें','Interested In':'किसमें रुचि है',
+    'Message':'संदेश','Save Enquiry':'पूछताछ सेव करें','Frequently Asked Questions':'अक्सर पूछे जाने वाले प्रश्न',
+    'Quick answers to common questions.':'आम सवालों के जल्दी जवाब।','Quick Links':'त्वरित लिंक','Phone':'फ़ोन',
+    'Force Fitness Unisex Gym. All rights reserved.':'Force Fitness Unisex Gym. सर्वाधिकार सुरक्षित।',
+    '💬 Chat on WhatsApp':'💬 व्हाट्सऐप पर चैट करें','💬 Request Visit on WhatsApp':'💬 व्हाट्सऐप पर विज़िट का अनुरोध करें',
+    'Male':'पुरुष','Female':'महिला','Beginner':'शुरुआती','Intermediate':'मध्यम','Fat loss':'वज़न घटाना',
+    'Maintain weight':'वज़न बनाए रखें','Muscle gain':'मांसपेशियां बढ़ाना','Not sure yet':'अभी तय नहीं',
+    'Train Strong. Live Better. Feel Powerful.':'मज़बूत बनें। बेहतर जिएं। ताक़तवर महसूस करें।',
+    'Welcome to Force Fitness Unisex Gym — a motivating fitness space for women and men. Build strength, improve stamina and create healthy habits with a routine that works for you.':'Force Fitness Unisex Gym में आपका स्वागत है — महिलाओं और पुरुषों के लिए प्रेरणादायक फिटनेस स्थान। ताकत बढ़ाएं, स्टैमिना सुधारें और अपनी दिनचर्या के साथ स्वस्थ आदतें बनाएं।',
+    'Banner image loading…':'बैनर इमेज लोड हो रही है…','Gym photo loading…':'जिम की फोटो लोड हो रही है…',
+    'Loading gym introduction…':'जिम का परिचय लोड हो रहा है…','Loading address…':'पता लोड हो रहा है…','Loading map…':'मैप लोड हो रहा है…',
+    'Consistent training supports strength, mobility, energy, and overall well-being.':'नियमित ट्रेनिंग ताकत, लचीलापन, ऊर्जा और समग्र स्वास्थ्य में मदद करती है।',
+    'Regular cardio supports heart health, stamina, and daily energy levels.':'नियमित कार्डियो हृदय स्वास्थ्य, स्टैमिना और दैनिक ऊर्जा बढ़ाता है।',
+    'Mobility-focused training improves movement quality and reduces stiffness.':'गतिशीलता पर केंद्रित ट्रेनिंग हरकत की गुणवत्ता सुधारती है और जकड़न कम करती है।',
+    'Exercise supports mood, sleep quality, and a balanced lifestyle.':'व्यायाम मूड, नींद की गुणवत्ता और संतुलित जीवनशैली में मदद करता है।',
+    'Combine training with good nutrition and rest for sustainable habits.':'टिकाऊ आदतों के लिए ट्रेनिंग के साथ अच्छा पोषण और आराम अपनाएं।',
+    'Structured programs help you stay consistent and track progress.':'व्यवस्थित प्रोग्राम आपको नियमित रहने और प्रगति जांचने में मदद करते हैं।',
+    'Choose a program that matches your goals and fitness level.':'ऐसा प्रोग्राम चुनें जो आपके लक्ष्य और फिटनेस स्तर से मेल खाए।',
+    'Meet the team and ask about current trainer availability and guidance.':'टीम से मिलें और ट्रेनर की उपलब्धता व मार्गदर्शन के बारे में पूछें।',
+    'Help us keep the gym safe, clean, and enjoyable for everyone.':'जिम को सबके लिए सुरक्षित, साफ़ और आनंददायक बनाए रखने में हमारी मदद करें।',
+    'Your BMI result will appear here.':'आपका BMI परिणाम यहां दिखेगा।','Your daily calories and macros will appear here.':'आपकी दैनिक कैलोरी और मैक्रो यहां दिखेंगे।',
+    'Your sample weekly plan will appear here.':'आपका साप्ताहिक नमूना प्लान यहां दिखेगा।',
+    'Sex':'लिंग','Age (18–80)':'आयु (18–80)','Activity level':'गतिविधि स्तर','Mostly sitting':'ज़्यादातर बैठे रहना',
+    'Light (1–3 workouts/week)':'हल्का (हफ्ते में 1–3 वर्कआउट)','Moderate (3–5 workouts/week)':'मध्यम (हफ्ते में 3–5 वर्कआउट)',
+    'Very active (6+ workouts/week)':'बहुत सक्रिय (हफ्ते में 6+ वर्कआउट)','Goal':'लक्ष्य','General fitness':'सामान्य फिटनेस',
+    'Experience':'अनुभव','Days per week':'हफ्ते में दिन','3 days':'3 दिन','4 days':'4 दिन','5 days':'5 दिन',
+    'Please enter your name.':'कृपया अपना नाम लिखें।','Please enter a valid phone number.':'कृपया सही फ़ोन नंबर लिखें।',
+    'Please choose a date.':'कृपया तारीख चुनें।','Pick a date first':'पहले तारीख चुनें','Please choose a time slot.':'कृपया समय स्लॉट चुनें।',
+    'Monday to Saturday: 6:00–11:00 AM and 5:00–10:00 PM. Sunday: Closed.':'सोमवार से शनिवार: सुबह 6:00–11:00 और शाम 5:00–10:00। रविवार: बंद।',
+    'Google Photos & Reviews':'Google फोटो और समीक्षाएं','Have a question? Reach out to us — we\'ll be happy to help.':'कोई सवाल है? हमसे संपर्क करें — हमें मदद करने में खुशी होगी।',
+    'WhatsApp not published':'व्हाट्सऐप नंबर प्रकाशित नहीं','Email not published':'ईमेल प्रकाशित नहीं','Address not published':'पता प्रकाशित नहीं',
+    'Phone number not published':'फ़ोन नंबर प्रकाशित नहीं','💬 Send on WhatsApp':'💬 व्हाट्सऐप पर भेजें',
+    'Beginner to Advanced':'शुरुआती से उन्नत','Save 17%':'17% बचाएं','≈ ₹999/month':'≈ ₹999/महीना','Popular Demo Plan':'लोकप्रिय डेमो प्लान',
+    'Enquire Now':'अभी पूछें','Unisex Workout Space':'यूनिसेक्स वर्कआउट स्पेस','Training floor':'ट्रेनिंग फ्लोर',
+    'Sunday':'रविवार','Monday':'सोमवार','Tuesday':'मंगलवार','Wednesday':'बुधवार','Thursday':'गुरुवार','Friday':'शुक्रवार','Saturday':'शनिवार',
+    'Open now':'अभी खुला है','Closed now':'अभी बंद है',
+    "A motivating unisex workout environment for women and men at different fitness levels.":"विभिन्न फिटनेस स्तरों पर महिलाओं और पुरुषों के लिए एक प्रेरणादायक यूनिसेक्स वर्कआउट वातावरण।",
+    "Online enquiries • Member login available":"ऑनलाइन पूछताछ • मेंबर लॉगिन उपलब्ध है",
+    "Strength & Conditioning":"ताकत और कंडीशनिंग",
+    "Cardio Fitness":"कार्डियो फिटनेस",
+    "Beginner Friendly":"शुरुआती के लिए अनुकूल",
+    "Goal-Based Training":"लक्ष्य-आधारित ट्रेनिंग",
+    "Explore strength, cardio, and functional fitness options. Ask the gym team to confirm currently available facilities.":"ताकत, कार्डियो और फंक्शनल फिटनेस के विकल्प जानें। उपलब्ध सुविधाओं की पुष्टि के लिए जिम टीम से पूछें।",
+    "Strength & Weight Training":"ताकत और वेट ट्रेनिंग",
+    "Build strength with progressive resistance exercises and a structured workout routine.":"प्रगतिशील प्रतिरोध व्यायाम और व्यवस्थित वर्कआउट रूटीन के साथ ताकत बनाएं।",
+    "Cardio Training Zone":"कार्डियो ट्रेनिंग ज़ोन",
+    "Improve stamina with walking, running and cardio-focused exercise sessions.":"चलने, दौड़ने और कार्डियो-केंद्रित व्यायाम सत्रों से स्टैमिना बढ़ाएं।",
+    "Free Weights Area":"फ्री वेट एरिया",
+    "Practice controlled movements with dumbbells, plates and free-weight exercises.":"डंबल, प्लेट और फ्री-वेट व्यायाम के साथ नियंत्रित हरकतों का अभ्यास करें।",
+    "Functional Fitness":"फंक्शनल फिटनेस",
+    "Work on balance, coordination, mobility and everyday movement patterns.":"संतुलन, तालमेल, गतिशीलता और रोज़मर्रा की हरकतों पर काम करें।",
+    "Personal Training Guidance":"पर्सनल ट्रेनिंग मार्गदर्शन",
+    "Ask about exercise form, workout planning and goal-oriented training support.":"व्यायाम के फॉर्म, वर्कआउट प्लानिंग और लक्ष्य-आधारित ट्रेनिंग सहायता के बारे में पूछें।",
+    "Unisex Fitness Environment":"यूनिसेक्स फिटनेस वातावरण",
+    "A welcoming sample concept for women and men at different fitness levels.":"विभिन्न फिटनेस स्तरों पर महिलाओं और पुरुषों के लिए एक स्वागत-योग्य नमूना कॉन्सेप्ट।",
+    "Resistance and functional training help build strength and muscular endurance over time.":"प्रतिरोध और फंक्शनल ट्रेनिंग समय के साथ ताकत और मांसपेशी सहनशक्ति बढ़ाने में मदद करती है।",
+    "Note: Fitness results vary by individual. Consult a qualified professional before starting any new training or nutrition program.":"नोट: फिटनेस के परिणाम हर व्यक्ति में अलग होते हैं। कोई भी नया ट्रेनिंग या पोषण प्रोग्राम शुरू करने से पहले किसी योग्य विशेषज्ञ से सलाह लें।",
+    "Weight Training":"वेट ट्रेनिंग",
+    "A sample resistance-training program focused on major muscle groups.":"मुख्य मांसपेशी समूहों पर केंद्रित एक नमूना प्रतिरोध-ट्रेनिंग प्रोग्राम।",
+    "Fat Loss & Conditioning":"फैट लॉस और कंडीशनिंग",
+    "Combine cardio, strength and sustainable activity habits for your goals.":"अपने लक्ष्यों के लिए कार्डियो, ताकत और टिकाऊ गतिविधि की आदतों को जोड़ें।",
+    "All Levels":"सभी स्तर",
+    "Muscle Building":"मांसपेशी निर्माण",
+    "Progressive strength sessions with recovery and consistency in mind.":"रिकवरी और नियमितता पर ध्यान देते हुए प्रगतिशील ताकत सत्र।",
+    "Cardio & Endurance":"कार्डियो और एंड्योरेंस",
+    "Improve workout capacity with gradual cardio and conditioning sessions.":"धीरे-धीरे कार्डियो और कंडीशनिंग सत्रों से वर्कआउट क्षमता बढ़ाएं।",
+    "Core & Flexibility":"कोर और लचीलापन",
+    "Develop core stability, mobility and movement control.":"कोर स्थिरता, गतिशीलता और हरकत पर नियंत्रण विकसित करें।",
+    "Personal Fitness Plan":"पर्सनल फिटनेस प्लान",
+    "Ask the gym team about a routine matched to your individual goals.":"अपने व्यक्तिगत लक्ष्यों के अनुरूप रूटीन के लिए जिम टीम से पूछें।",
+    "By Consultation":"परामर्श से",
+    "Sample demo membership fees are shown below for website testing. Confirm and replace all prices before publishing.":"वेबसाइट टेस्टिंग के लिए नीचे नमूना/डेमो मेंबरशिप फीस दिखाई गई हैं। प्रकाशित करने से पहले सभी कीमतों की पुष्टि करें और बदलें।",
+    "Monthly Starter":"मंथली स्टार्टर",
+    "1 Month • Sample Price":"1 महीना • नमूना कीमत",
+    "Gym access as per schedule":"शेड्यूल के अनुसार जिम एक्सेस",
+    "Basic workout orientation":"बेसिक वर्कआउट ओरिएंटेशन",
+    "Beginner routine guidance":"शुरुआती रूटीन मार्गदर्शन",
+    "Member support":"मेंबर सपोर्ट",
+    "Quarterly Fitness":"क्वार्टरली फिटनेस",
+    "3 Months • Sample Price":"3 महीने • नमूना कीमत",
+    "≈ ₹833/month":"≈ ₹833/महीना",
+    "Three-month membership concept":"तीन महीने की मेंबरशिप अवधारणा",
+    "Workout routine guidance":"वर्कआउट रूटीन मार्गदर्शन",
+    "Progress review discussion":"प्रगति समीक्षा चर्चा",
+    "Great for building consistency":"नियमितता बनाने के लिए बढ़िया",
+    "Annual Strength":"वार्षिक ताकत",
+    "12 Months • Sample Price":"12 महीने • नमूना कीमत",
+    "≈ ₹667/month":"≈ ₹667/महीना",
+    "Save 33%":"33% बचाएं",
+    "Annual membership concept":"वार्षिक मेंबरशिप अवधारणा",
+    "Long-term fitness planning":"लंबे समय की फिटनेस प्लानिंग",
+    "Routine review guidance":"रूटीन समीक्षा मार्गदर्शन",
+    "Best for consistent training":"नियमित ट्रेनिंग के लिए सर्वोत्तम",
+    "Strength Coach":"स्ट्रेंथ कोच",
+    "Sample trainer profile. Replace with the actual trainer name, photo and qualifications.":"नमूना ट्रेनर प्रोफाइल। असली ट्रेनर का नाम, फोटो और योग्यता डालें।",
+    "Cardio Coach":"कार्डियो कोच",
+    "Cardio & Conditioning":"कार्डियो और कंडीशनिंग",
+    "Fitness Guide":"फिटनेस गाइड",
+    "Beginner Fitness":"शुरुआती फिटनेस",
+    "Wellness Coach":"वेलनेस कोच",
+    "Mobility & Core":"गतिशीलता और कोर",
+    "Illustrative sample gym visuals are embedded in this demo. Replace them with actual gym photos before publishing.":"इस डेमो में उदाहरण के तौर पर जिम की विज़ुअल्स हैं। प्रकाशित करने से पहले असली जिम की फोटो लगाएं।",
+    "Train together":"साथ मिलकर ट्रेन करें",
+    "Cardio zone":"कार्डियो ज़ोन",
+    "Core & flexibility":"कोर और लचीलापन",
+    "Functional training":"फंक्शनल ट्रेनिंग",
+    "Muscle building":"मांसपेशी निर्माण",
+    "Fat-loss goals":"फैट-लॉस लक्ष्य",
+    "Guided training":"मार्गदर्शित ट्रेनिंग",
+    "Rules & Guidelines":"नियम और दिशा-निर्देश",
+    "Warm up before starting your workout and cool down after training.":"वर्कआउट शुरू करने से पहले वार्म-अप करें और ट्रेनिंग के बाद कूल-डाउन करें।",
+    "Wipe down benches and equipment after use.":"इस्तेमाल के बाद बेंच और उपकरण पोंछें।",
+    "Return dumbbells, plates and accessories to their proper place.":"डंबल, प्लेट और अन्य सामान को उनकी सही जगह पर रखें।",
+    "Use equipment responsibly and ask for help if you are unsure.":"उपकरणों का ज़िम्मेदारी से उपयोग करें, और संदेह होने पर मदद लें।",
+    "Wear suitable workout clothing and clean training shoes.":"उचित वर्कआउट कपड़े और साफ़ ट्रेनिंग जूते पहनें।",
+    "Respect every member and maintain a friendly environment.":"हर मेंबर का सम्मान करें और दोस्ताना माहौल बनाए रखें।",
+    "Stay hydrated and take appropriate rest breaks.":"पानी पीते रहें और उचित आराम लें।",
+    "Stop exercising if you feel unwell, dizzy or experience pain.":"अगर आपको बीमार, चक्कर या दर्द महसूस हो तो व्यायाम रोक दें।",
+    "Enter your height and weight to get a general BMI estimate. This is informational, not a medical diagnosis.":"सामान्य BMI अनुमान के लिए अपनी लंबाई और वज़न डालें। यह केवल जानकारी के लिए है, चिकित्सकीय निदान नहीं।",
+    "Free calorie & macro calculator and a sample weekly workout plan. These are general estimates — your trainer can fine-tune them for you.":"फ्री कैलोरी और मैक्रो कैलकुलेटर तथा नमूना साप्ताहिक वर्कआउट प्लान। ये सामान्य अनुमान हैं — आपका ट्रेनर इन्हें आपके लिए बेहतर कर सकता है।",
+    "🔥 Calorie & Macros":"🔥 कैलोरी और मैक्रो",
+    "🗓️ Workout Planner":"🗓️ वर्कआउट प्लानर",
+    "Generate My Plan":"मेरा प्लान बनाएं",
+    "I would like":"मैं चाहूंगा/चाहूंगी",
+    "Closed":"बंद",
+    "Monthly Starter (₹999)":"मंथली स्टार्टर (₹999)",
+    "Quarterly Fitness (₹2,499)":"क्वार्टरली फिटनेस (₹2,499)",
+    "Annual Strength (₹7,999)":"वार्षिक ताकत (₹7,999)",
+    "Please enter your message.":"कृपया अपना संदेश लिखें।",
+    "Yes. This demo website presents the gym as a unisex fitness space. Confirm access and available facilities directly with the gym.":"हां। यह डेमो वेबसाइट जिम को एक यूनिसेक्स फिटनेस स्पेस के रूप में दिखाती है। एक्सेस और उपलब्ध सुविधाओं की पुष्टि सीधे जिम से करें।",
+    "Are these membership prices final?":"क्या ये मेंबरशिप कीमतें अंतिम हैं?",
+    "No. The prices shown are sample/demo prices only. Replace them with your actual membership fees before publishing.":"नहीं। दिखाई गई कीमतें केवल नमूना/डेमो कीमतें हैं। प्रकाशित करने से पहले इन्हें अपनी असली फीस से बदलें।",
+    "Can beginners join?":"क्या शुरुआती लोग जुड़ सकते हैं?",
+    "The sample programs include beginner-friendly options. Ask the gym team about an appropriate starting routine.":"नमूना प्रोग्राम में शुरुआती-अनुकूल विकल्प शामिल हैं। सही शुरुआती रूटीन के लिए जिम टीम से पूछें।",
+    "Do you provide personal training?":"क्या आप पर्सनल ट्रेनिंग देते हैं?",
+    "This demo lists personal fitness guidance as a program. Confirm trainer availability and charges with the gym.":"यह डेमो पर्सनल फिटनेस मार्गदर्शन को एक प्रोग्राम के रूप में दिखाता है। ट्रेनर की उपलब्धता और शुल्क जिम से पक्का करें।",
+    "What should I bring?":"मुझे क्या लाना चाहिए?",
+    "Comfortable sportswear, suitable shoes and drinking water are a good starting point. Ask the gym about any additional requirements.":"आरामदायक स्पोर्ट्सवियर, अच्छे जूते और पीने का पानी एक अच्छी शुरुआत है। किसी अतिरिक्त ज़रूरत के बारे में जिम से पूछें।",
+    "How can I book a visit?":"विज़िट कैसे बुक करें?",
+    "Use the enquiry form on this page. Your enquiry is saved securely to our system.":"इस पेज पर पूछताछ फॉर्म का उपयोग करें। आपकी पूछताछ सुरक्षित रूप से हमारे सिस्टम में सेव हो जाएगी।",
+  };
+  const HI_PATTERNS = [
+    [/^Closed\s*·?\s*opens tomorrow\s*(.*)$/i, 'बंद है · कल $1 पर खुलेगा'],
+    [/^Closed now\s*·?\s*opens\s*(.*)$/i, 'अभी बंद है · $1 पर खुलेगा'],
+    [/^Open now\s*·?\s*closes\s*(.*)$/i, 'अभी खुला है · $1 पर बंद होगा']
+  ];
+  const root = document.documentElement;
+  const saved = new WeakMap();
+  const skipIn = '#loginPage,script,style,#visMsg,#formMsg,#ntfCompose,#ntfDetail';
+
+  function translate(text, lang) {
+    if (lang !== 'hi') return text;
+    if (HI[text]) return HI[text];
+    for (const [re, rep] of HI_PATTERNS) { if (re.test(text)) return text.replace(re, rep); }
+    return text;
+  }
+  function applyLang(lang) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) { const p = n.parentElement; return (!p || p.closest(skipIn)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    });
+    const nodes = []; let n; while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(node => {
+      if (!saved.has(node)) saved.set(node, node.nodeValue);
+      const original = saved.get(node);
+      const key = original.trim();
+      if (!key) return;
+      const lead = original.match(/^\s*/)[0], trail = original.match(/\s*$/)[0];
+      node.nodeValue = lang === 'hi' ? lead + translate(key, 'hi') + trail : original;
+    });
+    root.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
+    document.getElementById('langFloat').textContent = lang === 'hi' ? 'English' : 'हिन्दी';
+    fixContrast();
+  }
+
+  // ---- Day / Night ----
+  function applyTheme(t) {
+    const light = t === 'light';
+    root.setAttribute('data-theme', light ? 'light' : 'dark');
+    const btn = document.getElementById('themeBtn');
+    btn.setAttribute('aria-checked', String(light));
+    btn.textContent = light ? '🌙 Night mode' : '☀️ Day mode';
+    fixContrast();
+  }
+  window.__ffApplyTheme = (t) => applyTheme(t === 'light' ? 'light' : 'dark');
+  window.__ffApplyLang = (l) => applyLang(l === 'hi' ? 'hi' : 'en');
+  window.__ffReapplyLangIfNeeded = () => { if (root.getAttribute('lang') === 'hi') applyLang('hi'); };
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    window.__ffUserToggledTheme = true;
+    applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  });
+  document.getElementById('langFloat').addEventListener('click', () => {
+    window.__ffUserToggledLang = true;
+    applyLang(root.getAttribute('lang') === 'hi' ? 'en' : 'hi');
+  });
+
+  // ---- Day-mode contrast guard: fixes only text that is hard to read on its background ----
+  const fixed = new Map();
+  function parseC(c) { const m = c.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; }
+  function lumC(r, g, b) { const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); }
+  function effBg(el) {
+    let e = el;
+    while (e && e !== root) {
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;   // photo / gradient buttons: leave alone
+      const c = parseC(cs.backgroundColor);
+      if (c && c[3] > 0.6) return c;
+      e = e.parentElement;
+    }
+    return [255, 255, 255, 1];
+  }
+  function restoreFix() {
+    fixed.forEach((orig, el) => { if (orig) el.style.color = orig; else el.style.removeProperty('color'); });
+    fixed.clear();
+  }
+  function fixContrast() {
+    restoreFix();
+    if (root.getAttribute('data-theme') !== 'light') return;
+    document.querySelectorAll('body *').forEach(el => {
+      if (el.closest('#home,#loginPage,script,style,svg,.btn,.btn-primary,.btn-ghost,.lang-float,.theme-float')) return;
+      const own = [...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim().length > 1);
+      if (!own) return;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      const fg = parseC(cs.color); if (!fg) return;
+      const bg = effBg(el); if (!bg) return;
+      const L1 = lumC(fg[0], fg[1], fg[2]), L2 = lumC(bg[0], bg[1], bg[2]);
+      const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+      if (ratio >= 3) return;
+      let next;
+      if (L2 > 0.5) next = L1 > 0.35 ? '#111827' : '#b91c1c';   // light background: dark text / deep accent
+      else next = '#f5f5f5';                                       // dark background: light text
+      fixed.set(el, el.style.color || '');
+      el.style.setProperty('color', next, 'important');
+    });
+  }
+  let timer = null;
+  new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (root.getAttribute('data-theme') === 'light') fixContrast(); }, 200);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  // ---- initialize UI preferences in-memory; Supabase web_settings overrides via __ffApplyTheme / __ffApplyLang ----
+  applyTheme('dark');
+  applyLang('en');
+});
+</script>
+<div class="float-bar">
+<button type="button" class="theme-float" id="themeBtn" aria-label="Day / Night mode" aria-checked="false">🌙 Night mode</button>
+<button type="button" class="lang-float" id="langFloat" aria-label="Switch language">हिन्दी</button>
+</div>
 </body>
 </html>
