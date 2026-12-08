@@ -2382,11 +2382,11 @@
       });
       if(byType.hero && byType.hero.length){
         const h=byType.hero[0];
-        if(String(h.badge_text||'').trim()) data.heroBadge=String(h.badge_text).trim();
-        if(String(h.title||'').trim()) data.heroHeadline=String(h.title).trim();
+        if(String(h.badge_text||'').trim() && !(settingsRow && String(settingsRow.hero_badge||'').trim())) data.heroBadge=String(h.badge_text).trim();
+        if(String(h.title||'').trim() && !(settingsRow && String(settingsRow.hero_headline||'').trim())) data.heroHeadline=String(h.title).trim();
         const heroBody=String(h.body||h.subtitle||'').trim();
-        if(heroBody) data.intro=heroBody;
-        if(String(h.image_url||'').trim()) CONFIG.heroImage=String(h.image_url).trim();
+        if(heroBody && !(settingsRow && String(settingsRow.hero_intro||'').trim())) data.intro=heroBody;
+        if(String(h.image_url||'').trim() && !(settingsRow && String(settingsRow.hero_image_url||'').trim())) CONFIG.heroImage=String(h.image_url).trim();
         if(String(h.cta_label||'').trim()) data.heroCtaLabel=String(h.cta_label).trim();
         if(String(h.cta_url||'').trim()) data.heroCtaUrl=String(h.cta_url).trim();
       }
