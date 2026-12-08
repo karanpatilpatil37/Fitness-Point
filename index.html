@@ -3406,12 +3406,22 @@ document.addEventListener('DOMContentLoaded', () => {
     "Comfortable sportswear, suitable shoes and drinking water are a good starting point. Ask the gym about any additional requirements.":"आरामदायक स्पोर्ट्सवियर, अच्छे जूते और पीने का पानी एक अच्छी शुरुआत है। किसी अतिरिक्त ज़रूरत के बारे में जिम से पूछें।",
     "How can I book a visit?":"विज़िट कैसे बुक करें?",
     "Use the enquiry form on this page. Your enquiry is saved securely to our system.":"इस पेज पर पूछताछ फॉर्म का उपयोग करें। आपकी पूछताछ सुरक्षित रूप से हमारे सिस्टम में सेव हो जाएगी।",
+    "“Send on WhatsApp” opens WhatsApp with your message ready for the gym. “Save Enquiry” sends your details securely to the gym.":"“व्हाट्सऐप पर भेजें” दबाने पर आपका संदेश तैयार होकर व्हाट्सऐप में खुलेगा। “पूछताछ सेव करें” आपकी जानकारी सुरक्षित रूप से जिम को भेजता है।",
+    "Pick a day and time inside the gym's opening hours. Your request opens in WhatsApp so the gym team can confirm it with you.":"जिम के खुलने के समय के भीतर कोई दिन और समय चुनें। आपका अनुरोध व्हाट्सऐप में खुलेगा ताकि जिम टीम आपसे उसकी पुष्टि कर सके।",
+    "Tap play to watch the workout preview right here on the page. Official Force Fitness footage can be added in one line (see the CONFIG block in the script).":"इसी पेज पर वर्कआउट की झलक देखने के लिए प्ले दबाएं। आधिकारिक Force Fitness वीडियो जल्द जोड़ा जाएगा।",
+    "FORCE FITNESS POINT – Train Hard. Stay Strong. Live Healthy!":"FORCE FITNESS POINT – कड़ी मेहनत करें। मज़बूत रहें। स्वस्थ जिएं!",
+    "FORCE FITNESS POINT · Your Goal. Your Dedication. Our Guidance. Train Hard. Stay Strong. Live Healthy!":"FORCE FITNESS POINT · आपका लक्ष्य। आपका समर्पण। हमारा मार्गदर्शन। कड़ी मेहनत करें। मज़बूत रहें। स्वस्थ जिएं!",
+    "Strength & Functional Zone":"ताकत और फंक्शनल ज़ोन",
+    "Dedicated Olympic lifting platforms, turf sled track, and air-conditioned cardio studio.":"समर्पित ओलंपिक लिफ्टिंग प्लेटफॉर्म, टर्फ स्लेड ट्रैक और एयर-कंडीशन्ड कार्डियो स्टूडियो।",
+    "A welcoming unisex fitness space for women and men — modern equipment, certified trainers, and flexible morning & evening batches in Nagpur.":"महिलाओं और पुरुषों के लिए एक स्वागतयोग्य यूनिसेक्स फिटनेस स्पेस — आधुनिक उपकरण, प्रमाणित ट्रेनर, और नागपुर में लचीले सुबह व शाम के बैच।",
   };
   const HI_PATTERNS = [
     [/^Closed\s*·?\s*opens tomorrow\s*(.*)$/i, 'बंद है · कल $1 पर खुलेगा'],
     [/^Closed now\s*·?\s*opens\s*(.*)$/i, 'अभी बंद है · $1 पर खुलेगा'],
-    [/^Open now\s*·?\s*closes\s*(.*)$/i, 'अभी खुला है · $1 पर बंद होगा']
+    [/^Open now\s*·?\s*closes\s*(.*)$/i, 'अभी खुला है · $1 पर बंद होगा'],
+    [/^Monday to Saturday:\s*(.+?)\.\s*Sunday:\s*(.+?)\.?$/i, (m, a, b) => `सोमवार से शनिवार: ${hiTime(a)}। रविवार: ${hiTime(b)}।`]
   ];
+  function hiTime(t) { return String(t).replace(/Closed/gi, 'बंद').replace(/\bAM\b/gi, 'सुबह').replace(/\bPM\b/gi, 'शाम'); }
   const root = document.documentElement;
   const saved = new WeakMap();
   const skipIn = '#loginPage,script,style,#visMsg,#formMsg,#ntfCompose,#ntfDetail';
