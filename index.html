@@ -2024,7 +2024,8 @@
     bar.hidden=false;
   }
   function render(){
-    document.title=data.brand+' – '+(data.tagline||'Train Strong. Live Better.');
+    // SEO title is fixed here so Supabase tagline/brand does not override it.
+    document.title='Force Fitness Gym Nagpur | Unisex Gym Koradi Road';
     const bn=$('#brandName');
     if(bn){
       const rawBrand=String(data.brand||'Force Fitness Unisex Gym').trim();
