@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<!-- Basic -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Force Fitness Gym Nagpur | Unisex Gym Koradi Road</title>
+<meta name="description" content="Force Fitness Unisex Gym in Nagpur, Shivgiri Chowk, Koradi Road. Strength training, cardio, weight loss and personal trainers. Open 6–11 AM &amp; 5–10 PM." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Force Fitness Unisex Gym" />
+<link rel="canonical" href="https://forcefitgym.netlify.app/" />
+
+<!-- Mobile / theme -->
+<meta name="theme-color" content="#0a0a0a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+<!-- Open Graph -->
+<meta property="og:description" content="Train Strong. Live Better. Join Force Fitness Unisex Gym." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Force Fitness Unisex Gym" />
+<meta property="og:url" content="https://forcefitgym.netlify.app/" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Force Fitness Unisex Gym | Nagpur" />
+<meta property="og:image" content="https://forcefitgym.netlify.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Force Fitness Unisex Gym, Nagpur" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Force Fitness Unisex Gym | Nagpur" />
+<meta name="twitter:description" content="Train Strong. Live Better. Strength, cardio and personal training at Koradi Road, Nagpur." />
+<meta name="twitter:image" content="https://forcefitgym.netlify.app/og-image.png" />
+
+<!-- Icons -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Structured data (SEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HealthClub",
+  "name": "Force Fitness Unisex Gym",
+  "alternateName": "Force Fitness Point",
+  "url": "https://forcefitgym.netlify.app/",
+  "logo": "https://forcefitgym.netlify.app/icon-512.png",
+  "image": "https://forcefitgym.netlify.app/icon-512.png",
+  "description": "Unisex gym in Nagpur for strength training, cardio, weight loss, muscle building and personal training guidance.",
+  "telephone": "+91 82087 31125",
+  "priceRange": "₹₹",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shivgiri Chowk, Plot No. 1, Koradi Road, Opp. Hanuman Mandir, Om Nagar, Shambhu Nagar",
+    "addressLocality": "Nagpur",
+    "addressRegion": "Maharashtra",
+    "postalCode": "440014",
+    "addressCountry": "IN"
+  },
+  "geo": {"@type": "GeoCoordinates", "latitude": 21.2097, "longitude": 79.0918},
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "06:00", "closes": "11:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "22:00"}
+  ],
+  "sameAs": ["https://www.google.com/maps/place/?q=place_id:ChIJyXVYUR7B1DsRPND1Jk1GP8I"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Force Fitness Unisex Gym",
+  "alternateName": ["Force Fitness Gym Nagpur", "Force Fitness Point"],
+  "url": "https://forcefitgym.netlify.app/"
+}
+</script>
+
+<!-- Styles and scripts -->
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="announce" id="announce" hidden><span id="announceText"></span><a href="#contact">Enquire</a><button type="button" id="announceClose" aria-label="Close announcement">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand" aria-label="Force Fitness Unisex Gym Home">
+      <img id="brandLogo" src="images/ff-logo.png" alt="Force Fitness Unisex Gym Logo" />
+      <span id="brandName">Force Fitness<small>UNISEX GYM</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#programs">Programs</a>
+      <a href="#plans">Plans</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" class="btn btn-ghost nav-login" id="memberLoginBtn">Member Login</button>
+    <a href="#plans" class="btn btn-primary nav-cta">Join Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#programs">Programs</a>
+    <a href="#plans">Membership Plans</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#tools">Smart Tools</a>
+    <a href="#visit">Book a Visit</a>
+    <a href="#hours">Timings</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+    <a href="#faq">FAQ</a>
+    <button type="button" class="mobile-login-btn" id="memberLoginBtnMobile">Member Login</button>
+    <a href="#plans" class="btn btn-primary">Join Now</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="hero-tags"><div class="hero-badge" id="heroBadge">🔥 Welcome to Force Fitness Unisex Gym</div><span class="open-badge" id="openStatus" hidden></span></div>
+      <h1 id="heroHeadline">Train Hard.<br><span class="accent">Stay Strong.</span><br>Live Better.</h1>
+      <p class="lead" id="heroIntro">
+        A unisex fitness space for strength training, cardio, conditioning, and building healthier everyday habits.
+      </p>
+      <div class="hero-actions">
+        <a href="#plans" class="btn btn-primary" id="heroPrimaryCta">Join Now →</a>
+        <a href="#gym-video" class="btn btn-ghost">▶ Watch Video</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="statTrainers">—</strong><span>Trainers</span></div>
+        <div class="stat"><strong id="statPrograms">–</strong><span>Programs</span></div>
+        <div class="stat"><strong id="statPlans">–</strong><span>Plans</span></div>
+        <div class="stat"><strong>100%</strong><span>Dedication</span></div>
+      </div>
+    </div>
+    <div class="hero-media" id="heroMedia">
+      <div class="placeholder">Banner image loading…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">About Us</span>
+      <h2>More Than a Gym. A Lifestyle.</h2>
+      <p class="en-long" id="aboutSub">A motivating unisex workout environment for women and men at different fitness levels.</p>
+    </div>
+<div class="hi-long">
+  <h3 class="hi-title">Force Fitness Point में आपका हार्दिक स्वागत है!</h3>
+  <p>Force Fitness Point सिर्फ एक जिम नहीं, बल्कि एक ऐसी जगह है जहाँ आप अपने शरीर को स्वस्थ, मजबूत और आत्मविश्वासी बनाने की दिशा में एक नई शुरुआत करते हैं।</p>
+  <p>हमारा उद्देश्य हर व्यक्ति को फिटनेस के प्रति जागरूक बनाना और उन्हें एक स्वस्थ एवं बेहतर जीवनशैली अपनाने के लिए प्रेरित करना है।</p>
+  <p>आज की व्यस्त जीवनशैली में अपने स्वास्थ्य और शरीर का ध्यान रखना बेहद जरूरी है। इसी सोच के साथ Force Fitness Point में हम आपको एक ऐसा फिटनेस वातावरण प्रदान करने का प्रयास करते हैं, जहाँ आप अपने फिटनेस लक्ष्यों को सही मार्गदर्शन और नियमित अभ्यास के साथ हासिल कर सकें।</p>
+  <h4 class="hi-sub">हमारी सोच और उद्देश्य</h4>
+  <p>हमारा मानना है कि फिटनेस केवल मांसपेशियाँ बनाने या वजन कम करने तक सीमित नहीं है। फिटनेस का वास्तविक अर्थ है – स्वस्थ शरीर, मजबूत मन और आत्मविश्वास से भरपूर जीवन।</p>
+  <p>चाहे आपका लक्ष्य वजन कम करना हो, मसल्स बनाना हो, स्टैमिना बढ़ाना हो या अपनी शारीरिक क्षमता को बेहतर बनाना हो, Force Fitness Point में हम आपकी फिटनेस यात्रा को सही दिशा देने के लिए प्रतिबद्ध हैं।</p>
+  <h4 class="hi-sub">हमारी विशेषताएँ</h4>
+  <ul class="hi-list">
+    <li>आधुनिक जिम उपकरण और वर्कआउट सुविधाएँ।</li>
+    <li>पुरुषों और महिलाओं के लिए Unisex Gym Environment।</li>
+    <li>अनुभवी ट्रेनर्स द्वारा वर्कआउट मार्गदर्शन।</li>
+    <li>Strength Training और Muscle Building।</li>
+    <li>Weight Loss और Weight Gain Programs।</li>
+    <li>Fitness और Endurance Training।</li>
+    <li>व्यक्तिगत फिटनेस लक्ष्यों के अनुसार मार्गदर्शन।</li>
+  </ul>
+  <h4 class="hi-sub">हमारा विश्वास</h4>
+  <p>हम मानते हैं कि हर व्यक्ति की फिटनेस यात्रा अलग होती है। इसलिए हम हर सदस्य को नियमित अभ्यास, अनुशासन और सही मार्गदर्शन के महत्व को समझने के लिए प्रेरित करते हैं।</p>
+  <p>हमारे लिए हर सदस्य की मेहनत, प्रगति और उपलब्धि महत्वपूर्ण है।</p>
+  <p class="hi-tag"><strong>आइए, आज से शुरुआत करें!</strong> आपकी फिटनेस यात्रा का पहला कदम आज ही हो सकता है।</p>
+  <p class="hi-tag">Force Fitness Point – जहाँ मेहनत बनती है ताकत, अनुशासन बनता है आदत और फिटनेस बनती है जीवनशैली!</p>
+  <p class="hi-en">Your Fitness, Our Commitment!</p>
+</div>
+
+    <div class="about-wrap">
+      <div class="about-media" id="aboutMedia">
+        <div class="placeholder">Gym photo loading…</div>
+      </div>
+      <div class="about-text">
+        <p id="aboutText" class="en-long">Loading gym introduction…</p>
+        <div class="pill-list" id="aboutPills"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FACILITIES ================= -->
+<section id="facilities" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Facilities</span>
+      <h2>Everything You Need to Succeed</h2>
+      <p class="en-long">Explore strength, cardio, and functional fitness options. Ask the gym team to confirm currently available facilities.</p>
+    </div>
+<div class="hi-long">
+  <h3 class="hi-title">हमारी सुविधाएँ – Our Facilities</h3>
+  <p>हमारा उद्देश्य आपको एक ऐसा फिटनेस वातावरण प्रदान करना है, जहाँ आप अपनी जरूरत और फिटनेस लक्ष्य के अनुसार वर्कआउट कर सकें।</p>
+  <p>हम फिटनेस, अनुशासन और बेहतर स्वास्थ्य को प्राथमिकता देते हैं। इसी उद्देश्य से हम अपने सदस्यों के लिए विभिन्न प्रकार की वर्कआउट सुविधाएँ और ट्रेनिंग मार्गदर्शन उपलब्ध कराने का प्रयास करते हैं।</p>
+  <ol class="hi-list hi-num">
+    <li><strong>आधुनिक जिम उपकरण (Modern Gym Equipment)</strong><br>अपनी फिटनेस और शारीरिक क्षमता को बेहतर बनाने के लिए विभिन्न प्रकार के जिम उपकरणों के साथ वर्कआउट करने की सुविधा।</li>
+    <li><strong>स्ट्रेंथ ट्रेनिंग (Strength Training)</strong><br>शरीर की ताकत बढ़ाने, मांसपेशियों को मजबूत बनाने और शारीरिक क्षमता विकसित करने के लिए।</li>
+    <li><strong>कार्डियो वर्कआउट (Cardio Workout)</strong><br>हृदय स्वास्थ्य, स्टैमिना और शारीरिक सक्रियता को बेहतर बनाने के लिए।</li>
+    <li><strong>वेट लॉस ट्रेनिंग (Weight Loss Training)</strong><br>शरीर की अतिरिक्त चर्बी कम करने और फिटनेस को बेहतर बनाने के लिए नियमित वर्कआउट एवं ट्रेनिंग मार्गदर्शन।</li>
+    <li><strong>मसल्स बिल्डिंग (Muscle Building)</strong><br>मांसपेशियों का विकास करने, शरीर को मजबूत बनाने और बेहतर बॉडी शेप पाने के लिए।</li>
+    <li><strong>पर्सनल ट्रेनिंग गाइडेंस (Personal Training Guidance)</strong><br>सदस्यों के फिटनेस लक्ष्य और क्षमता के अनुसार ट्रेनर्स द्वारा सही तकनीक और मार्गदर्शन।</li>
+    <li><strong>वेट गेन एवं बॉडी फिटनेस (Weight Gain & Body Fitness)</strong><br>स्वस्थ तरीके से वजन बढ़ाने, मांसपेशियों का विकास करने और शारीरिक फिटनेस बेहतर बनाने के लिए मार्गदर्शन।</li>
+    <li><strong>Unisex Gym Environment</strong><br>महिलाओं और पुरुषों दोनों के लिए एक स्वागत योग्य और सकारात्मक फिटनेस वातावरण।</li>
+    <li><strong>अनुभवी ट्रेनर्स का मार्गदर्शन (Professional Trainer Guidance)</strong><br>वर्कआउट की सही तकनीक, व्यायाम के तरीके और नियमित अभ्यास के महत्व को समझने के लिए ट्रेनर्स का मार्गदर्शन।</li>
+    <li><strong>फिटनेस के लिए सकारात्मक वातावरण (Motivational Fitness Environment)</strong><br>एक ऐसा वातावरण जहाँ आपको नियमित व्यायाम करने, अनुशासन बनाए रखने और अपने लक्ष्यों की ओर आगे बढ़ने की प्रेरणा मिले।</li>
+  </ol>
+  <p class="hi-tag"><strong>हमारी सुविधाएँ, आपका बेहतर स्वास्थ्य!</strong> चाहे आप पहली बार जिम जॉइन कर रहे हों या पहले से फिटनेस ट्रेनिंग कर रहे हों, Force Fitness Point में अपनी फिटनेस यात्रा को एक नई दिशा दें। आज ही जुड़ें!</p>
+  <p class="hi-en">FORCE FITNESS POINT – Train Hard. Stay Strong. Live Healthy!</p>
+</div>
+
+    <div class="grid grid-3" id="facilitiesGrid">
+      <div class="skeleton" style="height:180px"></div>
+      <div class="skeleton" style="height:180px"></div>
+      <div class="skeleton" style="height:180px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FITNESS BENEFITS ================= -->
+<section id="benefits">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why Train With Us</span>
+      <h2>Benefits of Fitness</h2>
+      <p>Consistent training supports strength, mobility, energy, and overall well-being.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon">💪</div><h3>Strength & Fitness</h3><p>Resistance and functional training help build strength and muscular endurance over time.</p></div>
+      <div class="card"><div class="icon">❤️</div><h3>Cardiovascular Health</h3><p>Regular cardio supports heart health, stamina, and daily energy levels.</p></div>
+      <div class="card"><div class="icon">🧘</div><h3>Flexibility & Mobility</h3><p>Mobility-focused training improves movement quality and reduces stiffness.</p></div>
+      <div class="card"><div class="icon">⚡</div><h3>General Wellness</h3><p>Exercise supports mood, sleep quality, and a balanced lifestyle.</p></div>
+      <div class="card"><div class="icon">🥗</div><h3>Healthy Lifestyle</h3><p>Combine training with good nutrition and rest for sustainable habits.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Goal-Oriented</h3><p>Structured programs help you stay consistent and track progress.</p></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.82rem;margin-top:24px;max-width:640px;margin-left:auto;margin-right:auto;">
+      Note: Fitness results vary by individual. Consult a qualified professional before starting any new training or nutrition program.
+    </p>
+  </div>
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+<section id="programs" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Training Programs</span>
+      <h2>Programs Built Around You</h2>
+      <p class="en-long">Choose a program that matches your goals and fitness level.</p>
+    </div>
+<div class="hi-long">
+  <h3 class="hi-title">हमारे फिटनेस प्रोग्राम – Our Fitness Programs</h3>
+  <p class="hi-tag"><strong>आपका लक्ष्य, हमारी प्रेरणा!</strong></p>
+  <p>Force Fitness Point में हम मानते हैं कि हर व्यक्ति का फिटनेस लक्ष्य अलग होता है। किसी का सपना वजन कम करना है, कोई मसल्स बनाना चाहता है, तो कोई अपनी ताकत और स्टैमिना बढ़ाना चाहता है।</p>
+  <p>इसीलिए हम अलग-अलग फिटनेस लक्ष्यों को ध्यान में रखते हुए विभिन्न प्रकार के वर्कआउट प्रोग्राम और ट्रेनिंग मार्गदर्शन प्रदान करते हैं।</p>
+  <ol class="hi-list hi-num">
+    <li><strong>वेट लॉस प्रोग्राम (Weight Loss Program)</strong><br>अतिरिक्त वजन कम करने और बेहतर फिटनेस लेवल पाने के लिए। इसमें कार्डियो, स्ट्रेंथ ट्रेनिंग और नियमित वर्कआउट शामिल हैं।</li>
+    <li><strong>मसल्स बिल्डिंग प्रोग्राम (Muscle Building Program)</strong><br>मजबूत और आकर्षक शरीर बनाने के लिए। इसमें Strength Training, Resistance Exercises और सही तकनीक पर ध्यान दिया जाता है।</li>
+    <li><strong>वेट गेन प्रोग्राम (Weight Gain Program)</strong><br>स्वस्थ तरीके से वजन बढ़ाने और मांसपेशियों के विकास के लिए। इसमें नियमित ट्रेनिंग, सही खान-पान और मार्गदर्शन पर ध्यान दिया जाता है।</li>
+    <li><strong>स्ट्रेंथ ट्रेनिंग प्रोग्राम (Strength Training Program)</strong><br>शारीरिक ताकत और मांसपेशियों की क्षमता बढ़ाने के लिए। इसमें विभिन्न Resistance Exercises और Weight Training शामिल हैं।</li>
+    <li><strong>कार्डियो एवं स्टैमिना प्रोग्राम (Cardio & Endurance Program)</strong><br>सहनशक्ति, सक्रियता और शारीरिक क्षमता बेहतर बनाने के लिए कार्डियो और एंड्योरेंस ट्रेनिंग।</li>
+    <li><strong>बॉडी ट्रांसफॉर्मेशन प्रोग्राम (Body Transformation Program)</strong><br>फिटनेस, मसल्स और बॉडी शेप में सकारात्मक बदलाव के लिए। इसमें नियमित वर्कआउट और प्रगति पर ध्यान दिया जाता है।</li>
+    <li><strong>पर्सनल ट्रेनिंग प्रोग्राम (Personal Training Program)</strong><br>व्यक्तिगत फिटनेस लक्ष्यों के अनुसार ट्रेनर द्वारा विशेष मार्गदर्शन, सही Exercise Techniques, Workout Planning और Progress Monitoring के साथ।</li>
+    <li><strong>बिगिनर फिटनेस प्रोग्राम (Beginner Fitness Program)</strong><br>पहली बार जिम शुरू करने वालों के लिए। इसमें व्यायाम की बुनियादी जानकारी और धीरे-धीरे वर्कआउट की आदत विकसित करने पर ध्यान दिया जाता है।</li>
+    <li><strong>महिला फिटनेस प्रोग्राम (Women's Fitness Program)</strong><br>महिलाओं की फिटनेस, ताकत और आत्मविश्वास बढ़ाने के लिए। इसमें Strength Training, Cardio और व्यक्तिगत लक्ष्यों के अनुसार वर्कआउट मार्गदर्शन शामिल है।</li>
+  </ol>
+  <p class="hi-tag"><strong>आपकी फिटनेस यात्रा, हमारी जिम्मेदारी!</strong> चाहे आपका लक्ष्य वजन कम करना हो, मसल्स बनाना हो, ताकत बढ़ाना हो या शरीर को बेहतर आकार देना हो – सही दिशा में नियमित मेहनत आपको लक्ष्य के करीब ले जाती है।</p>
+  <p class="hi-en">FORCE FITNESS POINT · Your Goal. Your Dedication. Our Guidance. Train Hard. Stay Strong. Live Healthy!</p>
+</div>
+
+    <div class="grid grid-3" id="programsGrid">
+      <div class="skeleton" style="height:200px"></div>
+      <div class="skeleton" style="height:200px"></div>
+      <div class="skeleton" style="height:200px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANS ================= -->
+<section id="plans">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Membership Plans</span>
+      <h2>Flexible Membership Plans</h2>
+      <p class="en-long">Sample demo membership fees are shown below for website testing. Confirm and replace all prices before publishing.</p>
+    </div>
+<div class="hi-long">
+  <h3 class="hi-title">हमारी सदस्यता योजनाएँ (Membership Plans)</h3>
+  <p class="hi-tag"><strong>आपकी फिटनेस की शुरुआत, हमारे साथ!</strong></p>
+  <p>Force Fitness Point में हम आपकी सुविधा और फिटनेस लक्ष्यों को ध्यान में रखते हुए अलग-अलग सदस्यता योजनाएँ लेकर आए हैं। चाहे आप पहली बार जिम शुरू कर रहे हों या लंबे समय तक फिटनेस बनाए रखना चाहते हों, अपनी जरूरत के अनुसार सही योजना चुनें।</p>
+  <div class="hi-plans">
+    <div class="hi-plan">
+      <h4>1. मासिक फिटनेस योजना (Monthly Starter)</h4>
+      <p class="hi-price">मासिक शुल्क: ₹999 · अवधि: 1 महीना</p>
+      <p>पहली बार जिम शुरू करने या एक महीने के लिए हमारी सुविधाओं का अनुभव लेने के लिए।</p>
+      <ul class="hi-list">
+        <li>निर्धारित समय-सारणी के अनुसार जिम में प्रवेश।</li>
+        <li>शुरुआती वर्कआउट का परिचय एवं मार्गदर्शन।</li>
+        <li>नए सदस्यों के लिए बेसिक एक्सरसाइज रूटीन।</li>
+        <li>सदस्यों की सहायता एवं सहयोग।</li>
+      </ul>
+    </div>
+    <div class="hi-plan">
+      <h4>2. त्रैमासिक फिटनेस योजना (Quarterly Fitness)</h4>
+      <p class="hi-price">कुल शुल्क: ₹2,499 · अवधि: 3 महीने</p>
+      <p>नियमित व्यायाम की आदत विकसित करने के लिए तीन महीने की योजना।</p>
+      <ul class="hi-list">
+        <li>तीन महीने की जिम सदस्यता।</li>
+        <li>वर्कआउट रूटीन के लिए मार्गदर्शन।</li>
+        <li>फिटनेस प्रगति पर समय-समय पर चर्चा।</li>
+        <li>नियमित व्यायाम और अनुशासन विकसित करने में सहयोग।</li>
+      </ul>
+      <p class="hi-save">प्रति माह औसत खर्च: लगभग ₹833 · मासिक योजना से लगभग 17% की बचत!</p>
+    </div>
+    <div class="hi-plan">
+      <h4>3. वार्षिक स्ट्रेंथ योजना (Annual Strength)</h4>
+      <p class="hi-price">कुल शुल्क: ₹7,999 · अवधि: 12 महीने</p>
+      <p>पूरे वर्ष अपनी फिटनेस, ताकत और शारीरिक क्षमता बेहतर बनाने के लिए।</p>
+      <ul class="hi-list">
+        <li>पूरे 12 महीने की जिम सदस्यता।</li>
+        <li>लंबे समय के फिटनेस लक्ष्यों के लिए मार्गदर्शन।</li>
+        <li>वर्कआउट रूटीन की समय-समय पर समीक्षा।</li>
+        <li>नियमित ट्रेनिंग और निरंतरता बनाए रखने में सहयोग।</li>
+      </ul>
+      <p class="hi-save">प्रति माह औसत खर्च: लगभग ₹667 · मासिक योजना से लगभग 33% की बचत!</p>
+    </div>
+  </div>
+  <p class="hi-tag"><strong>अपनी फिटनेस का सही चुनाव करें!</strong> आपका फिटनेस लक्ष्य चाहे छोटा हो या बड़ा, शुरुआत करना सबसे महत्वपूर्ण है। आज ही अपनी पसंद की योजना चुनें।</p>
+  <p class="hi-en">FORCE FITNESS POINT · आपकी फिटनेस, हमारा संकल्प! Train Hard. Stay Strong. Live Healthy!</p>
+</div>
+
+    <div class="grid grid-3" id="plansGrid">
+      <div class="skeleton" style="height:300px"></div>
+      <div class="skeleton" style="height:300px"></div>
+      <div class="skeleton" style="height:300px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GYM VIDEO ================= -->
+<section id="gym-video">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Inside Force Fitness</span>
+      <h2>Watch the Workout</h2>
+      <p>Tap play to watch the workout preview right here on the page. Official Force Fitness footage can be added in one line (see the CONFIG block in the script).</p>
+    </div>
+    <div class="video-showcase">
+      <div class="video-stage" id="videoStage">
+        <video id="gymVideo" playsinline loop preload="none" controls aria-label="Gym workout preview video"></video>
+        <button class="video-play" id="videoPlay" type="button" aria-label="Play video">▶</button>
+        <div class="video-fallback" id="videoFallback" aria-label="Photo slideshow"></div>
+      </div>
+      <div class="video-note" id="videoNote">Preview footage only (free stock video) — not footage of this gym. Add the gym's own MP4 or YouTube video when available.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAINERS ================= -->
+<section id="trainers" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Team</span>
+      <h2>Meet Our Trainers</h2>
+      <p>Meet the team and ask about current trainer availability and guidance.</p>
+    </div>
+    <div class="grid grid-4" id="trainersGrid">
+      <div class="skeleton" style="height:300px"></div>
+      <div class="skeleton" style="height:300px"></div>
+      <div class="skeleton" style="height:300px"></div>
+      <div class="skeleton" style="height:300px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Gallery</span>
+      <h2>Inside Force Fitness Unisex Gym</h2>
+      <p>Illustrative sample gym visuals are embedded in this demo. Replace them with actual gym photos before publishing.</p>
+    </div>
+    <div class="gallery" id="galleryGrid">
+      <div class="skeleton" style="aspect-ratio:1/1"></div>
+      <div class="skeleton" style="aspect-ratio:1/1"></div>
+      <div class="skeleton" style="aspect-ratio:1/1"></div>
+      <div class="skeleton" style="aspect-ratio:1/1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RULES ================= -->
+<section id="rules" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Gym Rules</span>
+      <h2>Rules & Guidelines</h2>
+      <p>Help us keep the gym safe, clean, and enjoyable for everyone.</p>
+    </div>
+    <div class="rules-list" id="rulesList">
+      <div class="skeleton" style="height:70px"></div>
+      <div class="skeleton" style="height:70px"></div>
+      <div class="skeleton" style="height:70px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BMI CALCULATOR ================= -->
+<section id="bmi" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Fitness Tool</span>
+      <h2>Quick BMI Calculator</h2>
+      <p>Enter your height and weight to get a general BMI estimate. This is informational, not a medical diagnosis.</p>
+    </div>
+    <div class="bmi-card">
+      <div class="field"><label for="bmiHeight">Height (cm)</label><input id="bmiHeight" type="number" min="80" max="250" placeholder="e.g. 170"></div>
+      <div class="field"><label for="bmiWeight">Weight (kg)</label><input id="bmiWeight" type="number" min="20" max="300" placeholder="e.g. 70"></div>
+      <button class="btn btn-primary" id="bmiCalculate" type="button">Calculate BMI</button>
+      <div class="bmi-result" id="bmiResult" aria-live="polite">Your BMI result will appear here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOURS ================= -->
+<section id="tools">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Smart Tools</span>
+      <h2>Plan Your Fitness Journey</h2>
+      <p>Free calorie &amp; macro calculator and a sample weekly workout plan. These are general estimates — your trainer can fine-tune them for you.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Fitness tools">
+      <button type="button" role="tab" aria-selected="true" data-tab="cal">🔥 Calorie &amp; Macros</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="plan">🗓️ Workout Planner</button>
+    </div>
+
+    <div class="tool-panel" id="tab-cal" role="tabpanel">
+      <div class="tool-grid">
+        <div class="field"><label for="calSex">Sex</label><select id="calSex"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div class="field"><label for="calAge">Age (18–80)</label><input id="calAge" type="number" inputmode="numeric" min="18" max="80" placeholder="e.g. 28"></div>
+        <div class="field"><label for="calH">Height (cm)</label><input id="calH" type="number" inputmode="decimal" placeholder="e.g. 170"></div>
+        <div class="field"><label for="calW">Weight (kg)</label><input id="calW" type="number" inputmode="decimal" placeholder="e.g. 70"></div>
+        <div class="field"><label for="calAct">Activity level</label><select id="calAct"><option value="1.2">Mostly sitting</option><option value="1.375" selected>Light (1–3 workouts/week)</option><option value="1.55">Moderate (3–5 workouts/week)</option><option value="1.725">Very active (6+ workouts/week)</option></select></div>
+        <div class="field"><label for="calGoal">Goal</label><select id="calGoal"><option value="lose">Fat loss</option><option value="maintain" selected>Maintain weight</option><option value="gain">Muscle gain</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="calGo" type="button">Calculate</button>
+      <div class="tool-out" id="calOut" aria-live="polite">Your daily calories and macros will appear here.</div>
+    </div>
+
+    <div class="tool-panel" id="tab-plan" role="tabpanel" hidden>
+      <div class="tool-grid">
+        <div class="field"><label for="plGoal">Goal</label><select id="plGoal"><option value="fat">Fat loss</option><option value="muscle">Muscle gain</option><option value="general" selected>General fitness</option></select></div>
+        <div class="field"><label for="plLevel">Experience</label><select id="plLevel"><option value="beg" selected>Beginner</option><option value="int">Intermediate</option></select></div>
+        <div class="field"><label for="plDays">Days per week</label><select id="plDays"><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="plGo" type="button">Generate My Plan</button>
+      <div class="tool-out" id="plOut" aria-live="polite">Your sample weekly plan will appear here.</div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Book a Free Visit</h2>
+      <p>Pick a day and time inside the gym's opening hours. Your request opens in WhatsApp so the gym team can confirm it with you.</p>
+    </div>
+    <form class="visit-card" id="visitForm" novalidate>
+      <div class="visit-grid">
+        <div class="field" data-vf="name"><label for="visName">Your Name</label><input id="visName" type="text" autocomplete="name" maxlength="80"><div class="err">Please enter your name.</div></div>
+        <div class="field" data-vf="phone"><label for="visPhone">Phone Number</label><input id="visPhone" type="tel" autocomplete="tel" maxlength="20"><div class="err">Please enter a valid phone number.</div></div>
+        <div class="field"><label for="visType">I would like</label><select id="visType"><option>Gym tour</option><option>Free trial session</option><option>Personal training consultation</option></select></div>
+        <div class="field" data-vf="date"><label for="visDate">Date</label><input id="visDate" type="date"><div class="err">Please choose a date.</div></div>
+        <div class="field" data-vf="time"><label for="visTime">Time slot</label><select id="visTime"><option value="">Pick a date first</option></select><div class="err">Please choose a time slot.</div></div>
+      </div>
+      <button class="btn btn-wa" type="submit">💬 Request Visit on WhatsApp</button>
+      <div class="form-msg" id="visMsg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Timings</span>
+      <h2>Gym Opening Hours</h2>
+      <p id="hoursSubtitle">Monday to Saturday: 6:00–11:00 AM and 5:00–10:00 PM. Sunday: Closed.</p>
+    </div>
+    <div class="open-wrap"><span class="open-badge" id="openStatus2" hidden></span></div>
+    <div class="hours-card" id="hoursCard">
+      <div class="skeleton" style="height:200px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section id="location" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Find Us</span>
+      <h2>Our Location</h2>
+      <p id="locationSub">Visit Force Fitness Unisex Gym at Shivgiri Chowk, Koradi Road, Om Nagar, Shambhu Nagar, Nagpur.</p>
+    </div>
+    <div class="location-wrap">
+      <div>
+        <div class="address-line">
+          <div>
+            <strong>Address</strong>
+            <span id="locationAddress">Loading address…</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a id="directionsBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Get Directions</a>
+          <a id="googlePhotosBtn" href="https://www.google.com/maps/place/?q=place_id:ChIJyXVYUR7B1DsRPND1Jk1GP8I" target="_blank" rel="noopener" class="btn btn-ghost">Google Photos &amp; Reviews</a>
+        </div>
+        <p class="video-note" style="padding:12px 0 0">Google listing photos and reviews open through Google Maps. They are not copied into this website.</p>
+      </div>
+      <div class="map-embed" id="mapEmbed">
+        <div class="placeholder state">Loading map…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Contact Us</span>
+      <h2>Get in Touch</h2>
+      <p>Have a question? Reach out to us — we'll be happy to help.</p>
+    </div>
+    <div class="contact-wrap">
+      <div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div><small>Call Us</small><a id="contactPhone" href="#">Phone number not published</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">💬</div>
+          <div><small>WhatsApp</small><a id="contactWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp not published</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div><small>Email</small><a id="contactEmail" href="#">Email not published</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div><small>Address</small><span id="contactAddress">Address not published</span></div>
+        </div>
+        <div class="hero-actions" style="margin-top:6px">
+          <a id="callBtn" href="#" class="btn btn-primary">📞 Call Now</a>
+          <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+        </div>
+        <div class="contact-extra"><button type="button" class="btn btn-ghost" id="saveContact">📇 Save Contact</button><button type="button" class="btn btn-ghost" id="shareSite">🔗 Share</button></div>
+      </div>
+      <div>
+        <form class="enquiry" id="enquiryForm" novalidate>
+          <div class="field" data-field="name">
+            <label for="enqName">Your Name</label>
+            <input id="enqName" name="name" type="text" autocomplete="name" maxlength="80" required />
+            <div class="err">Please enter your name.</div>
+          </div>
+          <div class="field" data-field="phone">
+            <label for="enqPhone">Phone Number</label>
+            <input id="enqPhone" name="phone" type="tel" autocomplete="tel" maxlength="20" required />
+            <div class="err">Please enter a valid phone number.</div>
+          </div>
+          <div class="field">
+            <label for="enqPlan">Interested In</label>
+            <select id="enqPlan" name="plan"><option value="">Not sure yet</option></select>
+          </div>
+          <div class="field" data-field="message">
+            <label for="enqMessage">Message</label>
+            <textarea id="enqMessage" name="message" maxlength="800" required placeholder="Ask about membership, timings, or training…"></textarea>
+            <div class="err">Please enter your message.</div>
+          </div>
+          <!-- Honeypot (hidden anti-spam field) -->
+          <input type="text" name="company" id="enqCompany" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true" />
+          <div class="form-actions"><button type="button" class="btn btn-wa" id="enqWa">💬 Send on WhatsApp</button><button type="submit" class="btn btn-ghost">Save Enquiry</button></div>
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div><small style="display:block;color:var(--muted);margin-top:8px">“Send on WhatsApp” opens WhatsApp with your message ready for the gym. “Save Enquiry” sends your details securely to the gym.</small>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers to common questions.</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="skeleton" style="height:60px"></div>
+      <div class="skeleton" style="height:60px"></div>
+      <div class="skeleton" style="height:60px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <img id="footerLogo" src="images/ff-logo.png" alt="Force Fitness Unisex Gym Logo" />
+          <span>Force Fitness<small>UNISEX GYM</small></span>
+        </div>
+        <p id="footerTagline">Train Strong. Live Better. Feel Powerful.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#about">About Us</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#programs">Programs</a>
+        <a href="#plans">Membership Plans</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a id="footerPhone" href="#">Phone</a>
+        <a id="footerEmail" href="#">Email</a>
+        <a id="footerWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="footerAddressLink" href="#location">Shivgiri Chowk, Plot No. 1, Koradi Road, Opp. Hanuman Mandir, Om Nagar, Shambhu Nagar, Nagpur, Maharashtra 440014</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> <span id="footerBrand">Force Fitness Unisex Gym</span>. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky action bar -->
+<div class="mobile-bar">
+  <a id="mobileCall" href="#" class="btn btn-primary">📞 Call Now</a>
+  <a id="mobileWa" href="#" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+</div>
+
+<!-- Back to top -->
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 Chat on WhatsApp</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <div class="content">
+    <button class="close" id="lightboxClose" aria-label="Close">✕</button>
+    <div id="lightboxBody"></div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+  <button class="lb-nav next" id="lbNext" aria-label="Next photo">›</button>
+</div>
+<!-- ================= SCRIPT ================= -->
+
+<!-- ===== MEMBER LOGIN: lamp UI from the Force Fitness reference design, Supabase Auth backend ===== -->
+<div id="loginPage" class="lamp-login d-none" role="dialog" aria-modal="true" aria-label="Member login">
+  <button type="button" class="lp-close" id="lpClose" aria-label="Close login page">Close ✕</button>
+  <main class="lp-stage">
+    <div class="lp-lamp" id="lamp">
+      <div class="lp-cord"></div>
+      <div class="lp-rig" id="rig">
+        <button class="lp-lamp-btn" id="lampBtn" type="button" aria-pressed="false" aria-label="Lamp ON karein">
+          <span class="lp-shade"></span><span class="lp-rim"></span><span class="lp-bulb"></span>
+          <span class="lp-beam" id="beam"><canvas id="dust"></canvas></span>
+        </button>
+        <div class="lp-pull" id="pull" aria-hidden="true"><span class="lp-knob"></span></div>
+      </div>
+      <p class="lp-hint">Shade click karein ya cord kheenchein (shortcut: L)</p>
+    </div>
+
+    <section class="lp-box" id="loginBox" aria-label="Login">
+      <div class="lp-brand">
+        <div class="lp-logo has-logo" id="loginLogoBox"><img id="loginLogoImg" class="lp-logo-img" alt="Force Fitness Logo" style="display:block"></div>
+      </div>
+
+      <div class="lp-view" id="lpLoginView">
+        <h2 class="lp-title">Member Login</h2>
+        <form id="loginForm" novalidate>
+          <div class="lp-field" id="fUser">
+            <div class="lp-input">
+              <input type="text" maxlength="120" id="username" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="userErr" required>
+              <label for="username">Registered Email ya Mobile Number</label>
+            </div>
+            <p class="lp-err" id="userErr"></p>
+          </div>
+          <div class="lp-field" id="fPass">
+            <div class="lp-input">
+              <input type="password" id="password" placeholder=" " autocomplete="current-password" aria-describedby="passErr lpCaps" required>
+              <label for="password">Password</label>
+              <button type="button" class="lp-eye" id="togglePassword" aria-label="Password dikhayein"></button>
+            </div>
+            <p class="lp-caps" id="lpCaps" hidden>Caps Lock ON hai</p>
+            <p class="lp-err" id="passErr"></p>
+          </div>
+          <div class="lp-row">
+            <label class="lp-remember"><input type="checkbox" id="rememberMe"> Remember me</label>
+            <button type="button" class="lp-link" id="lpForgot">Forgot Password?</button>
+          </div>
+          <button type="submit" class="lp-btn" id="loginBtn"><span id="btnText">Sign In</span></button>
+          <p class="lp-status" id="loginStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="lp-view" id="lpResetView" hidden>
+        <h2 class="lp-title">Forgot Password?</h2>
+        <p class="lp-note">Registered email enter karein. Password reset link bheja jayega.</p>
+        <div class="lp-field">
+          <div class="lp-input">
+            <input type="email" id="lpResetEmail" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false">
+            <label for="lpResetEmail">Registered Email ya Mobile Number</label>
+          </div>
+        </div>
+        <button type="button" class="lp-btn" id="lpSendReset" style="margin-top:14px">OTP bhejein</button>
+        <p class="lp-status" id="lpResetMsg" role="status" aria-live="polite"></p>
+        <button type="button" class="lp-link lp-link-block" id="lpBack">Back to Sign In</button>
+      </div>
+
+      <div class="lp-view" id="lpNewPassView" hidden>
+        <h2 class="lp-title">Set New Password</h2>
+        <div class="lp-field" id="lpOtpWrap" hidden>
+          <div class="lp-input">
+            <input type="text" id="lpOtp" inputmode="numeric" maxlength="6" placeholder=" " autocomplete="one-time-code">
+            <label for="lpOtp">OTP (6 digit, email par aaya)</label>
+          </div>
+        </div>
+        <div class="lp-field">
+          <div class="lp-input">
+            <input type="password" id="npass1" placeholder=" " autocomplete="new-password" minlength="8">
+            <label for="npass1">New Password (min 8 characters)</label>
+          </div>
+        </div>
+        <div class="lp-field">
+          <div class="lp-input">
+            <input type="password" id="npass2" placeholder=" " autocomplete="new-password" minlength="8">
+            <label for="npass2">Confirm Password</label>
+          </div>
+        </div>
+        <button type="button" class="lp-btn" id="lpSetPass" style="margin-top:14px">Update Password</button>
+        <p class="lp-status" id="lpNewMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== MEMBER DASHBOARD ===== -->
+<div class="ff-overlay" id="ffDashOverlay" role="dialog" aria-modal="true" aria-label="Member dashboard">
+  <div class="ff-modal">
+    <button type="button" class="ff-close" id="ffDashClose" aria-label="Close">✕</button>
+    <div class="ff-dash-head">
+      <h3>Welcome, <span id="ffDashName">Member</span></h3>
+      <button type="button" class="btn btn-ghost" id="ffLogout">Logout</button>
+    </div>
+    <div class="ff-dash-grid" id="ffDashBody"></div>
+  </div>
+</div>
+
+
+<div class="float-bar">
+<button type="button" class="theme-float" id="themeBtn" aria-label="Day / Night mode" aria-checked="false">🌙 Night mode</button>
+<button type="button" class="lang-float" id="langFloat" aria-label="Switch language">हिन्दी</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
