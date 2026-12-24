@@ -2025,6 +2025,22 @@
     setText('#announceText',bannerMsg);
     bar.hidden=false;
   }
+
+  /* Hero/plan CTA: "Book Free Trial" / "Book a Free Visit" hamesha visit form (#visit) par jaayein.
+     Agar admin ne galat ya purana hash (jaise #trial) save kiya hai, to ye #visit par bhej dega. */
+  function resolveHeroCtaUrl(url, label){
+    const u = String(url||'').trim();
+    const looksBooking = /trial|book|visit|free/i.test(String(label||'')) || /trial|book|visit|free/i.test(u);
+    if(!u) return looksBooking ? '#visit' : '#plans';
+    if(/trial|book|free/i.test(String(label||'')) && u.charAt(0)==='#' && u!=='#visit') return '#visit';
+    if(u.charAt(0) === '#'){
+      const id = u.slice(1);
+      const exists = !!document.getElementById(id);
+      if(!exists && /trial|book|visit|free/i.test(id)) return '#visit';
+      if(!exists) return '#plans';
+    }
+    return u;
+  }
   function render(){
     // SEO title is fixed here so Supabase tagline/brand does not override it.
     document.title='Force Fitness Gym Nagpur | Unisex Gym Koradi Road';
@@ -2040,7 +2056,7 @@
     const hCta=$('#heroPrimaryCta');
     if(hCta){
       hCta.textContent=data.heroCtaLabel||'Join Now →';
-      hCta.href=data.heroCtaUrl||'#plans';
+      hCta.href=resolveHeroCtaUrl(data.heroCtaUrl, data.heroCtaLabel);
     }
     setText('#aboutSub',data.tagline||'A motivating unisex workout environment for women and men at different fitness levels.');
     setText('#aboutText',data.about);
@@ -2052,7 +2068,7 @@
     $('#aboutPills').innerHTML=(data.highlights||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
     $('#facilitiesGrid').innerHTML=data.facilities.map(x=>`<article class="card image-card"><div class="card-photo">${photo(x.image||'gymL',x.name,x.imageUrl||'')}</div><div class="card-copy"><div class="icon">${esc(x.icon||'🏋️')}</div><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p></div></article>`).join('');
     $('#programsGrid').innerHTML=data.programs.map(x=>`<article class="card image-card"><div class="card-photo">${photo(x.image||'gymR',x.name,x.imageUrl||'')}</div><div class="card-copy"><div class="icon">${esc(x.icon||'🎯')}</div><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><p style="margin-top:12px;color:#ff6873;font-weight:700">${esc(x.level)}</p></div></article>`).join('');
-    $('#plansGrid').innerHTML=data.plans.map(x=>`<article class="card price-card">${x.popular?`<span class="badge-offer">${esc(x.badgeText||'Popular Plan')}</span>`:''}<div class="icon">${esc(x.icon||'🏆')}</div><h3>${esc(x.name)}</h3><div class="price">${esc(x.price)}</div><div class="duration">${esc(x.duration)}</div>${planPerMonth(x)}<ul>${(x.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a href="${esc(x.ctaUrl||'#contact')}" data-plan="${esc(x.name)}" class="btn ${x.popular?'btn-primary':'btn-ghost'}" style="width:100%">${esc(x.ctaLabel||'Enquire Now')}</a></article>`).join('');
+    $('#plansGrid').innerHTML=data.plans.map(x=>`<article class="card price-card">${x.popular?`<span class="badge-offer">${esc(x.badgeText||'Popular Plan')}</span>`:''}<div class="icon">${esc(x.icon||'🏆')}</div><h3>${esc(x.name)}</h3><div class="price">${esc(x.price)}</div><div class="duration">${esc(x.duration)}</div>${planPerMonth(x)}<ul>${(x.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a href="${esc(resolveHeroCtaUrl(x.ctaUrl||'#contact', x.ctaLabel||''))}" data-plan="${esc(x.name)}" class="btn ${x.popular?'btn-primary':'btn-ghost'}" style="width:100%">${esc(x.ctaLabel||'Enquire Now')}</a></article>`).join('');
     $('#trainersGrid').innerHTML=data.trainers.map((x,i)=>`<article class="card trainer-card"><div class="photo">${photo(x.image||'t_strength','Trainer portrait — '+x.role,x.imageUrl||(CONFIG.trainerImages||[])[i]||'')}</div><div class="body"><h3>${esc(x.name)}</h3><p style="color:#ff6873;font-weight:700;margin:6px 0">${esc(x.role)}</p><p>${esc(x.bio)}</p></div></article>`).join('');
     $('#galleryGrid').innerHTML=data.gallery.map((item,i)=>{const g=galleryMeta(item,i);return `<div class="gallery-item" data-index="${i}" tabindex="0" role="button" aria-label="Open photo: ${esc(g.cap)}">${photo(g.key,g.cap+' — Force Fitness',g.custom)}<span class="gallery-caption">${esc(g.cap)}</span></div>`;}).join('');
     $$('.gallery-item').forEach(el=>{const open=()=>showLightbox(Number(el.dataset.index));el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
@@ -2964,7 +2980,7 @@
   const FF_CONFIG = {
     SUPABASE_URL: 'https://ckaqerbugcngpqcoagsv.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_DcPyxS36arl0kpugUNeCYQ_CuacgrTi',
-    SITE_URL: 'https://karanpatilpatil37.github.io/Fitness-Point/',
+    SITE_URL: 'https://forcefitgym.netlify.app/',
     tables: { inquiries: 'inquiries', members: 'members', payments: 'payments', attendance: 'attendance' },
     inquiryColumns: { name: 'full_name', phone: 'mobile', plan: 'interested_plan', message: 'message', status: 'status' },
     memberColumns: { authUserId: 'auth_user_id', name: 'name', mobile: 'phone', email: 'email', memberCode: 'id',
@@ -3193,11 +3209,11 @@
       if (email && sb) await sb.auth.resetPasswordForEmail(email, { redirectTo: FF_CONFIG.SITE_URL });
     } catch (_) {}
     // Same answer whether or not the account exists
-    window.ffOtpMode = true;
+    window.ffOtpMode = false;
     window.ffOtpEmail = email;
     if (window.lampShowView) window.lampShowView('newpass');
-    $('#lpOtpWrap').hidden = false;
-    $('#lpNewMsg').textContent = 'Agar ye account registered hai, to uske email par 6 digit OTP bheja gaya hai. OTP aur naya password daalein.';
+    $('#lpOtpWrap').hidden = true;
+    $('#lpNewMsg').textContent = 'Agar ye account registered hai, to uske email par reset link bheja gaya hai. Email mein link par click karke naya password banayein.';
     $('#lpNewMsg').className = 'lp-status ok';
   });
 
