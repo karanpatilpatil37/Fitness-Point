@@ -41,6 +41,7 @@ export const IMG_LOCAL: Record<string, string> = {
   t_guide: coachGuideImg,
   t_wellness: coachWellnessImg,
 };
+
 export const IMG_POS: Record<string, string> = {
   hero_main: 'center 25%',
   couple: 'center 25%',
@@ -309,7 +310,7 @@ export const DEFAULT_DATA: GymData = {
   heroHeadline: 'Train Hard. Stay Strong. Live Better.',
   heroCtaLabel: 'Join Now →',
   heroCtaUrl: '#plans',
-  heroImage: '/src/assets/images/gym_hero_main_1798438995663.jpg',
+  heroImage: heroMainImg,
   latitude: '21.19874',
   longitude: '79.082746',
   googlePlaceId: 'ChIJyXVYUR7B1DsRPND1Jk1GP8I',
