@@ -3,6 +3,7 @@ import type { GymData } from '../types/gym';
 import { buildWhatsappUrl, getIstNow } from '../lib/supabase';
 import BEFORE_IMG from '../assets/images/journey_day_one_1798439611813.jpg';
 import AFTER_IMG from '../assets/images/journey_stronger_1798439612809.jpg';
+
 /* ==================== 1. ANIMATED STATS STRIP ==================== */
 interface StatConfig {
   target: number;
@@ -263,8 +264,6 @@ export function BatchSchedule({ data }: { data: GymData }) {
 }
 
 /* ==================== 3. INTERACTIVE TRANSFORMATION SLIDER ==================== */
-const BEFORE_IMG = '/src/assets/images/journey_day_one_1798439611813.jpg';
-const AFTER_IMG = '/src/assets/images/journey_stronger_1798439612809.jpg';
 
 export function TransformationSlider() {
   const [pos, setPos] = useState(52);
