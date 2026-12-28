@@ -119,16 +119,18 @@ export function MemberDashboardModal({ open, member, onClose, onLogout }: Member
       onClick={onClose}
     >
       <div className="ff-modal" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="ff-close" id="ffDashClose" aria-label="Close" onClick={onClose}>
-          ✕
-        </button>
         <div className="ff-dash-head">
           <h3>
             Welcome, <span id="ffDashName">{member.name || 'Member'}</span>
           </h3>
-          <button type="button" className="btn btn-ghost" id="ffLogout" onClick={onLogout}>
-            Logout
-          </button>
+          <div className="ff-dash-actions">
+            <button type="button" className="btn btn-ghost" id="ffLogout" onClick={onLogout}>
+              Logout
+            </button>
+            <button type="button" className="ff-close" id="ffDashClose" aria-label="Close" onClick={onClose}>
+              ✕
+            </button>
+          </div>
         </div>
 
         {/* Digital Membership Pass */}
