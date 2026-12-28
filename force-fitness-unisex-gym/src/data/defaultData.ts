@@ -1,31 +1,46 @@
 import type { GymData, LangMode } from '../types/gym';
 import { translateText } from './hindi';
+import heroMainImg from '../assets/images/gym_hero_main_1798438995663.jpg';
+import strengthFloorImg from '../assets/images/gym_strength_zone_1798438994892.jpg';
+import cardioStudioImg from '../assets/images/gym_cardio_studio_1798438995894.jpg';
+import battleRopesImg from '../assets/images/gym_battle_ropes_1798439013920.jpg';
+import dumbbellsRackImg from '../assets/images/gym_dumbbells_rack_1798439013837.jpg';
+import personalCoachImg from '../assets/images/gym_personal_coach_1798439015624.jpg';
+import mobilityZoneImg from '../assets/images/gym_mobility_zone_1798439016150.jpg';
+import equipmentZoneImg from '../assets/images/gym_equipment_zone_1798440086327.jpg';
+import powerRacksImg from '../assets/images/gym_power_racks_1798440088032.jpg';
+import runningTrackImg from '../assets/images/gym_running_track_1798440088078.jpg';
+import backStrengthImg from '../assets/images/gym_back_strength_1798440087935.jpg';
+import fatlossProgressImg from '../assets/images/gym_fatloss_progress_1798440087985.jpg';
+import coachStrengthImg from '../assets/images/coach_strength_male_1798440112247.jpg';
+import coachCardioImg from '../assets/images/coach_cardio_female_1798440111292.jpg';
+import coachGuideImg from '../assets/images/coach_guide_male_1798440112077.jpg';
+import coachWellnessImg from '../assets/images/coach_wellness_female_1798440114199.jpg';
 
 export const IMG_LOCAL: Record<string, string> = {
-  hero_main: '/src/assets/images/gym_hero_main_1798438995663.jpg',
-  strength_floor: '/src/assets/images/gym_strength_zone_1798438994892.jpg',
-  cardio_studio: '/src/assets/images/gym_cardio_studio_1798438995894.jpg',
-  battle_ropes: '/src/assets/images/gym_battle_ropes_1798439013920.jpg',
-  dumbbells_rack: '/src/assets/images/gym_dumbbells_rack_1798439013837.jpg',
-  personal_coach: '/src/assets/images/gym_personal_coach_1798439015624.jpg',
-  mobility_zone: '/src/assets/images/gym_mobility_zone_1798439016150.jpg',
-  couple: '/src/assets/images/gym_hero_main_1798438995663.jpg',
-  gym: '/src/assets/images/gym_equipment_zone_1798440086327.jpg',
-  gymL: '/src/assets/images/gym_strength_zone_1798438994892.jpg',
-  gymR: '/src/assets/images/gym_power_racks_1798440088032.jpg',
-  man: '/src/assets/images/gym_dumbbells_rack_1798439013837.jpg',
-  woman: '/src/assets/images/gym_personal_coach_1798439015624.jpg',
-  treadmill: '/src/assets/images/gym_running_track_1798440088078.jpg',
-  yoga: '/src/assets/images/gym_mobility_zone_1798439016150.jpg',
-  rope: '/src/assets/images/gym_battle_ropes_1798439013920.jpg',
-  back: '/src/assets/images/gym_back_strength_1798440087935.jpg',
-  tape: '/src/assets/images/gym_fatloss_progress_1798440087985.jpg',
-  t_strength: '/src/assets/images/coach_strength_male_1798440112247.jpg',
-  t_cardio: '/src/assets/images/coach_cardio_female_1798440111292.jpg',
-  t_guide: '/src/assets/images/coach_guide_male_1798440112077.jpg',
-  t_wellness: '/src/assets/images/coach_wellness_female_1798440114199.jpg',
+  hero_main: heroMainImg,
+  strength_floor: strengthFloorImg,
+  cardio_studio: cardioStudioImg,
+  battle_ropes: battleRopesImg,
+  dumbbells_rack: dumbbellsRackImg,
+  personal_coach: personalCoachImg,
+  mobility_zone: mobilityZoneImg,
+  couple: heroMainImg,
+  gym: equipmentZoneImg,
+  gymL: strengthFloorImg,
+  gymR: powerRacksImg,
+  man: dumbbellsRackImg,
+  woman: personalCoachImg,
+  treadmill: runningTrackImg,
+  yoga: mobilityZoneImg,
+  rope: battleRopesImg,
+  back: backStrengthImg,
+  tape: fatlossProgressImg,
+  t_strength: coachStrengthImg,
+  t_cardio: coachCardioImg,
+  t_guide: coachGuideImg,
+  t_wellness: coachWellnessImg,
 };
-
 export const IMG_POS: Record<string, string> = {
   hero_main: 'center 25%',
   couple: 'center 25%',
