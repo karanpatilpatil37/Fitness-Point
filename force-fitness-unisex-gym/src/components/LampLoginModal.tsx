@@ -350,7 +350,7 @@ export function LampLoginModal({
               <img
                 id="loginLogoImg"
                 className="lp-logo-img"
-                src="/logo.png"
+                src="./logo.png"
                 alt="Force Fitness Logo"
                 style={{ display: 'block' }}
               />
