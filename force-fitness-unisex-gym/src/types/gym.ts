@@ -122,15 +122,30 @@ export interface AttendanceRecord {
 
 export interface WebSettingsRow {
   id?: string;
+  site_title?: string | null;
   brand_name?: string | null;
+  brand_subtitle?: string | null;
   tagline?: string | null;
   hero_badge?: string | null;
   hero_headline?: string | null;
+  hero_subtitle?: string | null;
   hero_intro?: string | null;
+  hero_cta_label?: string | null;
+  hero_cta_url?: string | null;
   hero_image_url?: string | null;
+  hero_image_path?: string | null;
   about_text?: string | null;
+  about_highlights?: string | null;
+  about_image_url?: string | null;
+  about_image_path?: string | null;
   morning_hours?: string | null;
   evening_hours?: string | null;
+  monday_hours?: string | null;
+  tuesday_hours?: string | null;
+  wednesday_hours?: string | null;
+  thursday_hours?: string | null;
+  friday_hours?: string | null;
+  saturday_hours?: string | null;
   sunday_hours?: string | null;
   contact_phone?: string | null;
   whatsapp_number?: string | null;
@@ -142,6 +157,8 @@ export interface WebSettingsRow {
   google_maps_url?: string | null;
   youtube_id?: string | null;
   video_src?: string | null;
+  video_url?: string | null;
+  video_path?: string | null;
   video_poster?: string | null;
   show_announcement?: boolean | null;
   announcement_text?: string | null;
@@ -149,6 +166,7 @@ export interface WebSettingsRow {
   is_maintenance?: boolean | null;
   default_theme?: string | null;
   default_language?: string | null;
+  updated_at?: string | null;
 }
 
 export interface WebSectionRow {
@@ -166,4 +184,6 @@ export interface WebSectionRow {
   cta_label?: string | null;
   cta_url?: string | null;
   image_url?: string | null;
+  image_path?: string | null;
+  updated_at?: string | null;
 }
