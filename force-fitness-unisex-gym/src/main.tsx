@@ -12,7 +12,11 @@ if (
   !/forcefitgym\.netlify\.app$/i.test(window.location.hostname)
 ) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
+    const baseUrl = import.meta.env.BASE_URL || '/';
+    const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+    const swUrl = `${normalizedBase}sw.js`;
+
+    navigator.serviceWorker.register(swUrl, { scope: normalizedBase }).catch(() => {
       // ignore SW registration failure in restricted sandboxed previews
     });
   });
