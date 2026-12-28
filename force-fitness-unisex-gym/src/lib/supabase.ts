@@ -76,7 +76,20 @@ export function resolveHeroCtaUrl(rawUrl: unknown, label: unknown): string {
 export function resolveSafeImage(raw: unknown, fallbackKey = 'gym'): string {
   const s = String(raw ?? '').trim();
   if (s) {
-    if (s.startsWith('/images/') || s.startsWith('/src/assets/images/') || s.startsWith('/logo')) return s;
+    if (s.startsWith('./')) {
+      return s;
+    }
+    if (s.startsWith('assets/')) {
+      return './' + s;
+    }
+    if (
+      s.startsWith('/assets/') ||
+      s.startsWith('/images/') ||
+      s.startsWith('/src/assets/images/') ||
+      s.startsWith('/logo')
+    ) {
+      return '.' + s;
+    }
     try {
       const parsed = new URL(s);
       if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.toString();
