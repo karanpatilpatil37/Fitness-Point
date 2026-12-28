@@ -15,6 +15,13 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_DcPyxS36arl0kpugUNeCYQ_CuacgrTi
 export const WEB_SETTING_ID = 'WSET_00001';
 export const SITE_URL = 'https://forcefitgym.netlify.app/';
 
+export function getResetRedirectUrl(): string {
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return `${window.location.origin}${window.location.pathname}`;
+  }
+  return SITE_URL;
+}
+
 // In-memory auth storage keeps member sessions secure in browser memory
 const memAuthMap = new Map<string, string>();
 const memAuthStorage = {
@@ -318,24 +325,41 @@ export function mergeSupabaseContent(
 
   if (settingsRow) {
     const s = settingsRow;
-    if (s.brand_name?.trim()) next.brand = s.brand_name.trim();
+    const liveBrand = (s.site_title || s.brand_name || '').trim();
+    if (liveBrand) next.brand = liveBrand;
     if (s.tagline?.trim()) next.tagline = s.tagline.trim();
     if (s.hero_badge?.trim()) next.heroBadge = s.hero_badge.trim();
     if (s.hero_headline?.trim()) next.heroHeadline = s.hero_headline.trim();
     if (s.hero_intro?.trim()) next.intro = s.hero_intro.trim();
+    if (s.hero_cta_label?.trim()) next.heroCtaLabel = s.hero_cta_label.trim();
+    if (s.hero_cta_url?.trim()) next.heroCtaUrl = resolveSafeUrl(s.hero_cta_url, '#plans');
     if (s.hero_image_url?.trim()) next.heroImage = resolveSafeImage(s.hero_image_url, 'couple');
     if (s.about_text?.trim()) next.about = s.about_text.trim();
+    if (s.about_highlights?.trim()) {
+      const parsedHighlights = s.about_highlights
+        .split(/[,|\r?\n]+/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+      if (parsedHighlights.length) next.highlights = parsedHighlights;
+    }
 
     const morn = s.morning_hours?.trim() || '6:00 AM – 11:00 AM';
     const eve = s.evening_hours?.trim() || '5:00 PM – 10:00 PM';
     const sun = s.sunday_hours?.trim() || 'Closed';
+    const buildDayRow = (day: string, override?: string | null): HoursRow => {
+      const raw = String(override || '').trim();
+      if (!raw) return [day, morn, eve];
+      if (/closed/i.test(raw)) return [day, raw, ''];
+      const parts = raw.split(/\s*[•|,/]\s*/).filter(Boolean);
+      return [day, parts[0] || morn, parts[1] || ''];
+    };
     next.hours = [
-      ['Monday', morn, eve],
-      ['Tuesday', morn, eve],
-      ['Wednesday', morn, eve],
-      ['Thursday', morn, eve],
-      ['Friday', morn, eve],
-      ['Saturday', morn, eve],
+      buildDayRow('Monday', s.monday_hours),
+      buildDayRow('Tuesday', s.tuesday_hours),
+      buildDayRow('Wednesday', s.wednesday_hours),
+      buildDayRow('Thursday', s.thursday_hours),
+      buildDayRow('Friday', s.friday_hours),
+      buildDayRow('Saturday', s.saturday_hours),
       ['Sunday', sun, ''],
     ];
 
@@ -354,7 +378,8 @@ export function mergeSupabaseContent(
       next.googleMapsUrl = resolveSafeUrl(s.google_maps_url, '');
     }
     if (s.youtube_id != null) next.youtubeId = s.youtube_id.trim();
-    if (s.video_src?.trim()) next.videoSrc = resolveSafeUrl(s.video_src, DEFAULT_DATA.videoSrc);
+    const liveVideo = (s.video_src || s.video_url || '').trim();
+    if (liveVideo) next.videoSrc = resolveSafeUrl(liveVideo, DEFAULT_DATA.videoSrc);
     if (s.video_poster?.trim()) next.videoPoster = resolveSafeUrl(s.video_poster, DEFAULT_DATA.videoPoster);
 
     next.showAnnouncement = Boolean(s.show_announcement);
