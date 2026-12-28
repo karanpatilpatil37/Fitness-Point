@@ -304,7 +304,7 @@ export function ContactFAQFooter({
           <div className="footer-grid">
             <div>
               <div className="brand" style={{ marginBottom: 12 }}>
-                <img id="footerLogo" src="/logo.png" alt="Force Fitness Unisex Gym Logo" />
+                <img id="footerLogo" src="./logo.png" alt="Force Fitness Unisex Gym Logo" />
                 <span>
                   Force Fitness<small>UNISEX GYM</small>
                 </span>
@@ -313,7 +313,7 @@ export function ContactFAQFooter({
               <div className="ff-kt-card">
                 <div className="ff-kt-logo-wrap">
                   <img
-                    src="/assets/aistudio/Gemini_Generated_Image_13b63d1e03d1a97e_c9fcb486.png"
+                    src="./assets/aistudio/Gemini_Generated_Image_13b63d1e03d1a97e_c9fcb486.png"
                     alt="KT Web & Apk Tech Logo"
                     loading="lazy"
                   />
