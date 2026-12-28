@@ -1,0 +1,6 @@
+{
+  "name": "Force Fitness Unisex Gym",
+  "description": "Force Fitness Unisex Gym in Nagpur (Koradi Road). Strength training, cardio, personal training, smart BMI & calorie tools, visit booking, live Supabase sync, and member portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

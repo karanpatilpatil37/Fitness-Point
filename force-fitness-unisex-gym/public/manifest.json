@@ -1,0 +1,63 @@
+{
+  "id": "/",
+  "name": "Force Fitness Unisex Gym",
+  "short_name": "ForceFit",
+  "description": "Force Fitness Unisex Gym in Nagpur (Koradi Road). Strength training, cardio, personal training, smart fitness tools, visit booking & member portal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "en-IN",
+  "categories": ["fitness", "health", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Membership Plans",
+      "short_name": "Plans",
+      "description": "View flexible gym membership plans",
+      "url": "/#plans",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Book a Visit",
+      "short_name": "Visit",
+      "description": "Book a free gym tour & trial slot",
+      "url": "/#visit",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Smart Fitness Tools",
+      "short_name": "Tools",
+      "description": "BMI, calorie & weekly workout planner",
+      "url": "/#tools",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
