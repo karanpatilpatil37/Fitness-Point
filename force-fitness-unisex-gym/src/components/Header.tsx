@@ -27,7 +27,7 @@ export function Header({
     <header>
       <div className="container nav">
         <a href="#home" className="brand" aria-label="Force Fitness Unisex Gym Home">
-          <img id="brandLogo" src="/logo.png" alt="Force Fitness Unisex Gym Logo" />
+          <img id="brandLogo" src="./logo.png" alt="Force Fitness Unisex Gym Logo" />
           <span id="brandName">
             {shortBrand}
             <small>{subLabel}</small>
