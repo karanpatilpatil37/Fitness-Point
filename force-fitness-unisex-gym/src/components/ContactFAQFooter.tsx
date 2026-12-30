@@ -313,9 +313,8 @@ export function ContactFAQFooter({
               <div className="ff-kt-card">
                 <div className="ff-kt-logo-wrap">
                   <img
-                    src="./assets/aistudio/Gemini_Generated_Image_13b63d1e03d1a97e_c9fcb486.png"
+                    src="./assets/aistudio/Screenshot_20261229_125349_438de48b.jpg"
                     alt="KT Web & Apk Tech Logo"
-                    loading="lazy"
                   />
                 </div>
                 <div className="ff-kt-info">
