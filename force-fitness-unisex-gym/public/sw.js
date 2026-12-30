@@ -1,16 +1,16 @@
 /* Force Fitness Unisex Gym PWA Service Worker */
-const CACHE_NAME = 'force-fitness-v1';
+const CACHE_NAME = 'force-fitness-v3';
 const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/favicon.png',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/icon-192-maskable.png',
-  '/icon-512-maskable.png',
-  '/apple-touch-icon.png',
-  '/logo.png',
+  './',
+  './index.html',
+  './manifest.json',
+  './favicon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-192-maskable.png',
+  './icon-512-maskable.png',
+  './apple-touch-icon.png',
+  './logo.png',
 ];
 
 const BYPASS_HOSTS = [
@@ -21,12 +21,21 @@ const BYPASS_HOSTS = [
   'www.google.com',
   'mixkit.co',
   'assets.mixkit.co',
+  'run.app',
 ];
 
 function shouldBypass(url) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return true;
   if (BYPASS_HOSTS.some((h) => url.hostname.includes(h))) return true;
-  if (url.pathname.includes('/rest/v1/') || url.pathname.includes('/auth/v1/') || url.pathname.includes('/realtime/v1/')) {
+  if (
+    url.pathname.includes('/rest/v1/') ||
+    url.pathname.includes('/auth/v1/') ||
+    url.pathname.includes('/realtime/v1/') ||
+    url.pathname.includes('/@vite/') ||
+    url.pathname.includes('/@fs/') ||
+    url.pathname.includes('/src/') ||
+    url.pathname.includes('/node_modules/')
+  ) {
     return true;
   }
   if (url.pathname.includes('OneSignalSDK')) return true;
@@ -85,26 +94,23 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('/index.html'))),
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html'))),
     );
     return;
   }
 
-  // Static same-origin assets: stale-while-revalidate
+  // Static same-origin assets: network-first so updated logos/CSS/JS appear immediately, with offline fallback
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req).then((cached) => {
-        const network = fetch(req)
-          .then((res) => {
-            if (res && res.ok && res.type === 'basic') {
-              const clone = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || network;
-      }),
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req)),
     );
   }
 });
